@@ -36,6 +36,13 @@ window.SADAQA = {
   // القارئ: المصحف المرتل من mp3quran.net (ملف لكل سورة: 001.mp3 ... 114.mp3)
   reciter: { name: "ماهر المعيقلي", server: "https://cdn.mp3quran.net/audio/maher-muaiqly/r1/" },
 
+  // مؤسسة باري الإنسانية: البطاقة في الرئيسية والرابط في أسفل الموقع
+  foundation: {
+    name: "مؤسسة باري الإنسانية",
+    line: "تابعوا أعمال مؤسسة باري الإنسانية، وكونوا جزءًا من الخير.",
+    url: "https://www.facebook.com/share/1KBwA1kCf5/"
+  },
+
   // رابط الصفحة بعد النشر (اختياري). لو فارغ يستعمل الرابط الحالي
   siteUrl: "https://nwnwambark-byte.github.io/sadaqa/"
 };

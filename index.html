@@ -104,6 +104,17 @@
 .hadith::before{content:"”";display:block;font:800 80px/0.7 "Tajawal",sans-serif;color:var(--blue);margin-bottom:8px}
 :root[data-sky=night] .hadith::before{color:var(--sun)}
 .hadith p{font-family:var(--qfont);font-size:calc(21px * var(--fs));line-height:1.95;margin-bottom:6px}
+.ffb{display:inline-flex;align-items:center;gap:6px}.ffb svg{width:18px;height:18px;color:#1b6ef3}
+.found{display:flex;align-items:center;gap:clamp(14px,2.4vw,24px);margin-top:16px;padding:clamp(18px,2.6vw,26px);border-radius:32px;background:var(--blue);color:#fff;text-decoration:none;transition:transform .2s}
+.found:hover{transform:translateY(-3px)}
+.fic{flex:none;display:grid;place-items:center;width:clamp(52px,6vw,64px);height:clamp(52px,6vw,64px);border-radius:20px;background:#1b6ef3;color:#fff}
+.fic svg{width:55%;height:55%}
+.ftx{flex:1;min-width:0}
+.ftx b{display:block;font:800 clamp(20px,2.4vw,26px)/1.25 "Tajawal",sans-serif}
+.ftx span{display:block;opacity:.88;font-size:15px;margin-top:2px}
+.fbtn{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--sun);color:var(--on-sun);font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px}
+.fbtn svg{width:18px;height:18px}
+@media (max-width:640px){.found{flex-wrap:wrap}.fbtn{width:100%;justify-content:center}}
 .acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
 .qa{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:170px;text-decoration:none;border-radius:32px;padding:22px;transition:transform .2s}
 .qa:hover{transform:translateY(-4px) rotate(-1deg)}
@@ -165,6 +176,11 @@
         <span class="mut small">رواه مسلم</span>
       </div>
     </div>
+    <a class="found" id="found" href="https://www.facebook.com/share/1KBwA1kCf5/" target="_blank" rel="noopener">
+      <span class="fic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></span>
+      <span class="ftx"><b id="found-name">مؤسسة باري الإنسانية</b><span id="found-line">تابعوا أعمال مؤسسة باري الإنسانية، وكونوا جزءًا من الخير.</span></span>
+      <span class="fbtn">صفحة المؤسسة على فيسبوك <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg></span>
+    </a>
     <div class="acts">
       <a class="qa c1" href="#tasbih"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8" stroke-dasharray="1.5 3.2" stroke-linecap="round" stroke-width="3"/><circle cx="12" cy="12" r="3"/></svg><div><b>المسبحة</b><span>اضغط وسبّح</span></div></a>
       <a class="qa c2" href="#azkar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 3v4M12 3v4M15 3v4"/></svg><div><b id="quick-azkar">أذكار اليوم</b><span>ذكر ورا ذكر، زي الستوري</span></div></a>
@@ -483,7 +499,7 @@ body:has(.player:not([hidden])) .toast{bottom:calc(270px + env(safe-area-inset-b
 <footer class="foot">
   <div class="wrap">
     <div class="fmeta"><span class="mut small">صدقة جارية، بلا إعلانات وبلا مقابل</span><button class="btn" type="button" id="install" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>ثبّت الموقع كتطبيق</button><span class="mut small" id="ios-tip" hidden>على الآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية» باش يصير الموقع تطبيق.</span></div>
-    <nav><a href="about.html">من نحن</a></nav>
+    <nav><a class="ffb" id="found-foot" href="https://www.facebook.com/share/1KBwA1kCf5/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg><span>مؤسسة باري الإنسانية</span></a><a href="about.html">من نحن</a></nav>
   </div>
 </footer>
 

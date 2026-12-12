@@ -37,6 +37,14 @@ const today = (() => { const d = new Date(); return d.getFullYear() + '-' + (d.g
 const key = k => 'sadaqa:' + (C.slug || 'page') + ':' + k;
 const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
 
+// مؤسسة باري الإنسانية (من config.js)
+if (C.foundation) {
+  const F = C.foundation;
+  ['found', 'found-foot'].forEach(id => { const el = document.getElementById(id); if (el && F.url) el.href = F.url; });
+  const fn = document.getElementById('found-name'); if (fn && F.name) fn.textContent = F.name;
+  const fl = document.getElementById('found-line'); if (fl && F.line) fl.textContent = F.line;
+}
+
 // اسم المتوفى في أي مكان عليه data-name
 $$('[data-name]').forEach(el => { el.textContent = C.name || ''; });
 
