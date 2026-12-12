@@ -227,8 +227,8 @@
 .dcard{background:var(--sf);border-radius:24px;padding:14px 18px 12px;display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--dc,var(--blue))}
 .dcard .dtag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:12px;font-weight:700;color:var(--dc,var(--blue));background:color-mix(in srgb,var(--dc,var(--blue)) 12%,transparent);border-radius:999px;padding:4px 10px}
 .dcard .dtag svg{width:14px;height:14px}
-.dcard[data-c=maghfira]{--dc:#5f84a3}.dcard[data-c=qabr]{--dc:#8a6a45}.dcard[data-c=qiyama]{--dc:#5a6f8c}.dcard[data-c=janna]{--dc:#5e8a63}.dcard[data-c=quran]{--dc:#a8762a}
-:root[data-sky=night] .dcard[data-c=maghfira]{--dc:#a9c2d8}:root[data-sky=night] .dcard[data-c=qabr]{--dc:#d2b48c}:root[data-sky=night] .dcard[data-c=qiyama]{--dc:#a9bbd8}:root[data-sky=night] .dcard[data-c=janna]{--dc:#a8cfa5}:root[data-sky=night] .dcard[data-c=quran]{--dc:#e6c79a}
+.dcard[data-c=maghfira]{--dc:#5f84a3}.dcard[data-c=qabr]{--dc:#8a6a45}.dcard[data-c=qiyama]{--dc:#5a6f8c}.dcard[data-c=janna]{--dc:#5e8a63}.dcard[data-c=quran]{--dc:#a8762a}.dcard[data-c=ahl]{--dc:#8a5a7a}
+:root[data-sky=night] .dcard[data-c=maghfira]{--dc:#a9c2d8}:root[data-sky=night] .dcard[data-c=qabr]{--dc:#d2b48c}:root[data-sky=night] .dcard[data-c=qiyama]{--dc:#a9bbd8}:root[data-sky=night] .dcard[data-c=janna]{--dc:#a8cfa5}:root[data-sky=night] .dcard[data-c=quran]{--dc:#e6c79a}:root[data-sky=night] .dcard[data-c=ahl]{--dc:#d6b3cc}
 .dcard.long{cursor:pointer}
 .dcard .quran{font-size:calc(19px * var(--fs));line-height:1.95;margin:0;flex:1}
 .dcard.long:not(.open) .quran{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-height:5.85em;flex:none}
@@ -278,10 +278,21 @@ audio{width:100%;max-width:560px;margin:0 auto 16px;display:block}
 .duhead span{display:block;font-weight:700;color:var(--sun)}
 .duhead b{display:block;font:800 clamp(28px,4.5vw,46px)/1.2 "Tajawal",sans-serif;margin:4px 0}
 .duhead p{margin:0;opacity:.85}
+.drbtn{margin-top:14px;background:var(--sun);color:var(--on-sun)}
+.drand{background:var(--sf);border-radius:32px;padding:clamp(22px,4vw,40px);margin-bottom:18px;text-align:center;border:2px solid var(--blue)}
+.drand .quran{font-size:calc(26px * var(--fs));line-height:2;margin:0 0 8px}
+.dr-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.dcats small{opacity:.7;font-size:12px}
+.dmore{display:flex;justify-content:center;margin-top:18px}
 </style>
 <section id="v-duas" class="view band">
   <div class="wrap">
-    <div class="duhead"><span>ادعوا بالرحمة والمغفرة للمرحوم</span><b id="du-name">المتوفى</b><p>اختار الدعاء، واقرأه أو انسخه وشاركه.</p></div>
+    <div class="duhead"><span>ادعوا بالرحمة والمغفرة للمرحوم</span><b id="du-name">المتوفى</b><p>اختار الدعاء، واقرأه أو انسخه وشاركه.</p><button class="btn drbtn" type="button" id="du-random"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>دعاء عشوائي</button></div>
+    <div class="drand" id="du-rand" hidden>
+      <p class="quran" id="dr-text"></p>
+      <span class="mut small" id="dr-src"></span>
+      <div class="dr-btns"><button class="btn pri" type="button" id="dr-next">الدعاء التالي</button><button class="btn" type="button" id="dr-copy">نسخ</button><button class="btn" type="button" id="dr-close">إغلاق</button></div>
+    </div>
     <div id="du-list"></div>
   </div>
 </section>

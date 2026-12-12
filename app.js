@@ -79,12 +79,13 @@ const AZKAR = {
   ]
 };
 /* أدعية للمتوفى، مقسّمة: maghfira المغفرة والرحمة، qabr القبر، qiyama يوم القيامة، janna الجنة، quran من القرآن */
-const DCATS = [['all', 'الكل'], ['maghfira', 'المغفرة والرحمة'], ['qabr', 'القبر'], ['qiyama', 'يوم القيامة'], ['janna', 'الجنة'], ['quran', 'من القرآن']];
+const DCATS = [['all', 'الكل'], ['maghfira', 'المغفرة والرحمة'], ['qabr', 'القبر'], ['qiyama', 'يوم القيامة'], ['janna', 'الجنة'], ['quran', 'من القرآن'], ['ahl', 'لأهله ومحبيه']];
 const DICON = {
   maghfira: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>',
   qabr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 21V10a5 5 0 0 1 10 0v11zM4 21h16"/></svg>',
   qiyama: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6z"/></svg>',
   janna: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21v-7M12 14c-4 0-6-3-6-6 3 0 6 2 6 6zM12 14c4 0 6-3 6-6-3 0-6 2-6 6z"/></svg>',
+  ahl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 5.5 2 5.5 5"/></svg>',
   quran: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg>'
 };
 const DUAS = [
@@ -125,7 +126,82 @@ const DUAS = [
   { c: 'quran', q: 1, src: 'سورة نوح: ٢٨', t: Q('71:28') },
   { c: 'quran', q: 1, src: 'سورة الإسراء: ٢٤', t: Q('17:24') },
   { c: 'quran', q: 1, src: 'سورة غافر: ٧', t: Q('40:7') },
-  { c: 'quran', q: 1, src: 'سورة آل عمران: ١٩٣', t: Q('3:193') }
+  { c: 'quran', q: 1, src: 'سورة آل عمران: ١٩٣', t: Q('3:193') },
+  /* أدعية عامة صحيحة المعنى، غير منسوبة لحديث */
+  { c: 'maghfira', t: "اللهم اغفر له مغفرة لا تغادر ذنبًا، وارحمه رحمة تغنيه عن رحمة من سواك" },
+  { c: 'maghfira', t: "اللهم إن كان محسنًا فزد في إحسانه، وإن كان مقصّرًا فتجاوز عن تقصيره" },
+  { c: 'maghfira', t: "اللهم تجاوز عن سيئاته، وضاعف حسناته، وارفع درجاته" },
+  { c: 'maghfira', t: "اللهم ارحمه فوق الأرض، وارحمه تحت الأرض، وارحمه يوم العرض عليك" },
+  { c: 'maghfira', t: "اللهم بدّل سيئاته حسنات، واجعله من عبادك المقربين" },
+  { c: 'maghfira', t: "اللهم اغفر له ما قدّم وما أخّر، وما أسرّ وما أعلن، وما أنت أعلم به منه" },
+  { c: 'maghfira', t: "اللهم اجعل كل ذكر وتسبيح في هذه الصفحة نورًا في صحيفته، وثقلًا في ميزانه" },
+  { c: 'maghfira', t: "اللهم اكتب له أجر كل من دعا له، وكل من قرأ القرآن وأهدى ثوابه إليه" },
+  { c: 'maghfira', t: "اللهم عامله بما أنت أهله، ولا تعامله بما هو أهله" },
+  { c: 'maghfira', t: "اللهم إنه كان يشهد أن لا إله إلا أنت وأن محمدًا عبدك ورسولك، فاغفر له وارحمه" },
+  { c: 'maghfira', t: "اللهم انقله من دار الفناء إلى دار البقاء، في رحمتك ورضوانك" },
+  { c: 'maghfira', t: "اللهم اجعل ما قدّمه من خير شاهدًا له لا عليه" },
+  { c: 'maghfira', t: "اللهم اغفر له ولوالديه، ولجميع المسلمين والمسلمات، الأحياء منهم والأموات" },
+  { c: 'maghfira', t: "اللهم اجعل الصدقة الجارية عنه نورًا له في قبره، وظلًا له يوم القيامة" },
+  { c: 'maghfira', t: "اللهم ارحمه رحمة واسعة، واغفر له مغفرة جامعة" },
+  { c: 'maghfira', t: "اللهم تقبّل منه أحسن ما عمل، وتجاوز عن سيئاته، واجعله في أصحاب الجنة" },
+  { c: 'maghfira', t: "اللهم امحُ عنه خطاياه كما يمحو النور الظلام" },
+  { c: 'maghfira', t: "اللهم اغفر له في الأولين والآخرين، وارحمه يا أرحم الراحمين" },
+  { c: 'qabr', t: "اللهم اجعل قبره نورًا من فوقه، ونورًا من تحته، ونورًا عن يمينه، ونورًا عن شماله" },
+  { c: 'qabr', t: "اللهم املأ قبره بالرضا والنور، والفسحة والسرور" },
+  { c: 'qabr', t: "اللهم آنسه في وحدته، وفي وحشته، وفي غربته" },
+  { c: 'qabr', t: "اللهم لقّنه حجته عند السؤال، وثبّته بالقول الثابت" },
+  { c: 'qabr', t: "اللهم اجعل قبره روضة، ولا تجعله حفرة، وافتح له فيه بابًا إلى الجنة" },
+  { c: 'qabr', t: "اللهم أرِه مقعده من الجنة، واجعله به مسرورًا" },
+  { c: 'qabr', t: "اللهم ارزقه في قبره من نعيم الجنة، وأته من روحها وريحانها" },
+  { c: 'qabr', t: "اللهم اجعل القرآن أنيسه في قبره، ونورًا له يوم حشره" },
+  { c: 'qabr', t: "اللهم قِه ضمّة القبر وعذابه، وأعذه من وحشته وظلمته" },
+  { c: 'qabr', t: "اللهم اجعل قبره مكان راحة وطمأنينة إلى يوم يُبعثون" },
+  { c: 'qabr', t: "اللهم أنزل على قبره الضياء والنور، والفسحة والسرور" },
+  { c: 'qabr', t: "اللهم أبدله بوحشة القبر أنسًا، وبضيقه سعة" },
+  { c: 'qabr', t: "اللهم نوّر عليه قبره، ووسّع عليه مدخله" },
+  { c: 'qabr', t: "اللهم اجعل عمله الصالح أنيسًا له في قبره" },
+  { c: 'qiyama', t: "اللهم ثبّت قدميه على الصراط يوم تزلّ الأقدام" },
+  { c: 'qiyama', t: "اللهم بيّض وجهه يوم تبيضّ وجوه وتسودّ وجوه" },
+  { c: 'qiyama', t: "اللهم آته كتابه بيمينه، وحاسبه حسابًا يسيرًا" },
+  { c: 'qiyama', t: "اللهم اجعله ممن ينقلبون إلى أهلهم في الجنة مسرورين" },
+  { c: 'qiyama', t: "اللهم أمّنه من فزع ذلك اليوم، واجعل لقاءه بك لقاء رضا" },
+  { c: 'qiyama', t: "اللهم ثقّل موازينه، وحقّق إيمانه، وارفع درجته" },
+  { c: 'qiyama', t: "اللهم شفّع فيه نبيك محمدًا ﷺ، واحشره في زمرته" },
+  { c: 'qiyama', t: "اللهم اجعله ممن يأتون يوم القيامة غُرًّا محجّلين من آثار الوضوء" },
+  { c: 'qiyama', t: "اللهم يسّر عليه الحساب، وأجره من هول المطّلع" },
+  { c: 'qiyama', t: "اللهم لا تخزه يوم يُبعثون، يوم لا ينفع مال ولا بنون" },
+  { c: 'qiyama', t: "اللهم اجعل صدقاته وأعماله الصالحة ظلًا له يوم القيامة" },
+  { c: 'qiyama', t: "اللهم اجعله يوم القيامة من الفائزين، ولا تجعله من الخاسرين" },
+  { c: 'janna', t: "اللهم أدخله الجنة من غير مناقشة حساب، ولا سابقة عذاب" },
+  { c: 'janna', t: "اللهم اجعله في جنات النعيم، مع الأحبة والصالحين" },
+  { c: 'janna', t: "اللهم أسكنه الفردوس الأعلى، مع النبيين والصديقين والشهداء والصالحين، وحسُن أولئك رفيقًا" },
+  { c: 'janna', t: "اللهم ارزقه لذة النظر إلى وجهك الكريم" },
+  { c: 'janna', t: "اللهم اجعل منزله في الجنة نعيمًا لا يفنى، وقرة عين لا تنقطع" },
+  { c: 'janna', t: "اللهم اجعل قبره بابًا إلى الجنة، واجعل الجنة داره وقراره" },
+  { c: 'janna', t: "اللهم اسقه من أنهار الجنة، وأطعمه من ثمارها" },
+  { c: 'janna', t: "اللهم اجعله من الذين سبقت لهم منك الحسنى" },
+  { c: 'janna', t: "اللهم اجعله في مقعد صدق عند مليك مقتدر" },
+  { c: 'janna', t: "اللهم اجعل آخر عهده بالدنيا خيرًا، وأول عهده بالآخرة جنة ورضوانًا" },
+  { c: 'janna', t: "اللهم اجعله ممن يُقال لهم: سلام عليكم طبتم فادخلوها خالدين" },
+  { c: 'janna', t: "اللهم أحلّ عليه رضوانك، فلا تسخط عليه بعده أبدًا" },
+  { c: 'ahl', t: "اللهم اربط على قلوب أهله، وألهمهم الصبر والسلوان" },
+  { c: 'ahl', t: "اللهم اجبر قلوب أهله ومحبيه، وعوّضهم خيرًا" },
+  { c: 'ahl', t: "اللهم اجمعنا به في جنات النعيم، على سرر متقابلين" },
+  { c: 'ahl', t: "اللهم اجعل صبر أهله على فراقه أجرًا وثوابًا في ميزان حسناتهم" },
+  { c: 'ahl', t: "اللهم بارك في ذريته وأهله، واجعلهم صدقة جارية له" },
+  { c: 'ahl', t: "اللهم اجعل أولاده وأهله ممن يدعون له، ويبرّونه بعد موته" },
+  { c: 'ahl', t: "اللهم آجر أهله في مصيبتهم، واخلف لهم خيرًا منها" },
+  { c: 'ahl', t: "اللهم املأ قلوب محبيه بالرضا والطمأنينة، واجعل ذكره بينهم طيبًا" },
+  { c: 'quran', q: 1, src: 'سورة غافر: ٨', t: Q('40:8') },
+  { c: 'quran', q: 1, src: 'سورة غافر: ٩', t: Q('40:9') },
+  { c: 'quran', q: 1, src: 'سورة المؤمنون: ١١٨', t: Q('23:118') },
+  { c: 'quran', q: 1, src: 'سورة المؤمنون: ١٠٩', t: Q('23:109') },
+  { c: 'quran', q: 1, src: 'سورة التحريم: ٨', t: Q('66:8') },
+  { c: 'quran', q: 1, src: 'سورة آل عمران: ١٩٤', t: Q('3:194') },
+  { c: 'ahl', q: 1, src: 'سورة الأعراف: ١٢٦', t: Q('7:126') },
+  { c: 'quran', q: 1, src: 'سورة آل عمران: ١٦', t: Q('3:16') },
+  { c: 'quran', q: 1, src: 'سورة الفرقان: ٦٥', t: Q('25:65') },
+  { c: 'quran', q: 1, src: 'سورة آل عمران: ١٤٧', t: Q('3:147') }
 ].filter(d => d.t);
 const TASBIH = ['استغفر الله', 'سبحان الله', 'الحمد لله', 'الله أكبر', 'اللهم صلِّ على محمد'];
 const isFri = new Date().getDay() === 5;
@@ -283,17 +359,37 @@ const initMemorial = () => {
   renderAz();
 
   /* --- أدعية للمتوفى (صفحة مستقلة) --- */
+  const PAGE = 24;
+  let dShow = PAGE, rIdx = -1;
+  const dCard = ([d, i]) => '<div class="dcard' + (d.t.length > 140 ? ' long' : '') + '" data-d="' + i + '" data-c="' + d.c + '"><span class="dtag">' + (DICON[d.c] || '') + esc((DCATS.find(x => x[0] === d.c) || [, ''])[1]) + '</span><p class="quran' + (d.q ? ' mq' : '') + '">' + esc(d.t) + '</p><div class="dfoot"><span class="src">' + esc(d.src || '') + '</span>' + (d.t.length > 140 ? '<button class="more" type="button">اقرأ كامل</button>' : '') + '<button class="dcopy" type="button" data-copy="' + i + '" aria-label="نسخ الدعاء" title="نسخ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div></div>';
   const renderDuas = () => {
-    const shown = DUAS.map((d, i) => [d, i]).filter(([d]) => dcat === 'all' || d.c === dcat);
-    $('#du-list').innerHTML = '<div class="dcats" role="group" aria-label="أقسام الأدعية">' + DCATS.map(([k, l]) => '<button type="button" data-cat="' + k + '" aria-pressed="' + (k === dcat) + '">' + l + '</button>').join('') + '</div>'
+    const all = DUAS.map((d, i) => [d, i]);
+    const shown = all.filter(([d]) => dcat === 'all' || d.c === dcat);
+    const cnt = k => k === 'all' ? DUAS.length : DUAS.filter(d => d.c === k).length;
+    $('#du-list').innerHTML = '<div class="dcats" role="group" aria-label="أقسام الأدعية">' + DCATS.map(([k, l]) => '<button type="button" data-cat="' + k + '" aria-pressed="' + (k === dcat) + '">' + l + ' <small>' + cnt(k) + '</small></button>').join('') + '</div>'
       + '<p class="mut small dcount">' + shown.length + ' دعاء</p>'
-      + '<div class="dgrid">' + shown.map(([d, i]) => '<div class="dcard' + (d.t.length > 140 ? ' long' : '') + '" data-d="' + i + '" data-c="' + d.c + '"><span class="dtag">' + (DICON[d.c] || '') + esc((DCATS.find(x => x[0] === d.c) || [, ''])[1]) + '</span><p class="quran' + (d.q ? ' mq' : '') + '">' + esc(d.t) + '</p><div class="dfoot"><span class="src">' + esc(d.src || '') + '</span>' + (d.t.length > 140 ? '<button class="more" type="button">اقرأ كامل</button>' : '') + '<button class="dcopy" type="button" data-copy="' + i + '" aria-label="نسخ الدعاء" title="نسخ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div></div>').join('') + '</div>';
+      + '<div class="dgrid">' + shown.slice(0, dShow).map(dCard).join('') + '</div>'
+      + (shown.length > dShow ? '<div class="dmore"><button class="btn" type="button" id="du-more">عرض المزيد (' + (shown.length - dShow) + ' دعاء)</button></div>' : '');
   };
+  const showRandom = () => {
+    const pool = DUAS.map((d, i) => i).filter(i => (dcat === 'all' || DUAS[i].c === dcat) && i !== rIdx);
+    rIdx = pool[Math.floor(Math.random() * pool.length)];
+    const d = DUAS[rIdx];
+    const box = $('#du-rand'); box.hidden = false;
+    $('#dr-text').textContent = d.t; $('#dr-text').classList.toggle('mq', !!d.q);
+    $('#dr-src').textContent = d.src || '';
+    box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  };
+  $('#du-random').addEventListener('click', showRandom);
+  $('#dr-next').addEventListener('click', showRandom);
+  $('#dr-close').addEventListener('click', () => { $('#du-rand').hidden = true; });
+  $('#dr-copy').addEventListener('click', e => { if (rIdx >= 0) copyText(DUAS[rIdx].t, e.currentTarget, 'تم النسخ'); });
   $('#du-list').addEventListener('click', e => {
+    if (e.target.closest('#du-more')) { dShow += PAGE; renderDuas(); return; }
     const cp = e.target.closest('[data-copy]');
     if (cp) { copyText(DUAS[+cp.dataset.copy].t, null, 'تم نسخ الدعاء'); cp.classList.add('ok'); setTimeout(() => cp.classList.remove('ok'), 1500); return; }
     const ct = e.target.closest('[data-cat]');
-    if (ct) { dcat = ct.dataset.cat; renderDuas(); return; }
+    if (ct) { dcat = ct.dataset.cat; dShow = PAGE; renderDuas(); return; }
     const dc = e.target.closest('.dcard.long');
     if (dc) { dc.classList.toggle('open'); const m = dc.querySelector('.more'); if (m) m.textContent = dc.classList.contains('open') ? 'أقل' : 'اقرأ كامل'; }
   });
