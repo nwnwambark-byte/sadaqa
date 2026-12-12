@@ -37,16 +37,16 @@ const today = (() => { const d = new Date(); return d.getFullYear() + '-' + (d.g
 const key = k => 'sadaqa:' + (C.slug || 'page') + ':' + k;
 const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
 
-// مؤسسة باري الإنسانية (من config.js)
-if (C.foundation) {
+// مؤسسة باري الإنسانية واسم المتوفى (من config.js أو من لوحة الإدارة)
+const applyBasics = () => {
   const F = C.foundation;
-  ['found', 'found-foot'].forEach(id => { const el = document.getElementById(id); if (el && F.url) el.href = F.url; });
-  const fn = document.getElementById('found-name'); if (fn && F.name) fn.textContent = F.name;
-  const fl = document.getElementById('found-line'); if (fl && F.line) fl.textContent = F.line;
-}
-
-// اسم المتوفى في أي مكان عليه data-name
-$$('[data-name]').forEach(el => { el.textContent = C.name || ''; });
+  if (F) {
+    ['found', 'found-foot'].forEach(id => { const el = document.getElementById(id); if (el && F.url) el.href = F.url; });
+    const fn = document.getElementById('found-name'); if (fn && F.name) fn.textContent = F.name;
+    const fl = document.getElementById('found-line'); if (fl && F.line) fl.textContent = F.line;
+  }
+  $$('[data-name]').forEach(el => { el.textContent = C.name || ''; });
+};
 
 /* ================= الأذكار ================= */
 const kursi = 'أعوذ بالله من الشيطان الرجيم. اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ';
@@ -61,7 +61,7 @@ const common = [
   { t: 'رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد صلى الله عليه وسلم نبيًا', n: 3 },
   { t: 'حسبي الله لا إله إلا هو، عليه توكلت وهو رب العرش العظيم', n: 7 }
 ];
-const AZKAR = {
+let AZKAR = {
   morning: [
     { h: 'آية الكرسي', t: kursi, n: 1 }, ...quls,
     { t: 'أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، رب أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده، رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر', n: 1 },
@@ -88,7 +88,7 @@ const DICON = {
   ahl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 5.5 2 5.5 5"/></svg>',
   quran: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg>'
 };
-const DUAS = [
+let DUAS = [
   { c: 'maghfira', src: 'رواه مسلم', t: g('اللهم اغفر له وارحمه، وعافه واعف عنه، وأكرم نزله، ووسّع مدخله، واغسله بالماء والثلج والبرد، ونقّه من الخطايا كما نقّيت الثوب الأبيض من الدنس، وأبدله دارًا خيرًا من داره، وأهلًا خيرًا من أهله، وأدخله الجنة، وأعذه من عذاب القبر ومن عذاب النار',
     'اللهم اغفر لها وارحمها، وعافها واعف عنها، وأكرم نزلها، ووسّع مدخلها، واغسلها بالماء والثلج والبرد، ونقّها من الخطايا كما نقّيت الثوب الأبيض من الدنس، وأبدلها دارًا خيرًا من دارها، وأهلًا خيرًا من أهلها، وأدخلها الجنة، وأعذها من عذاب القبر ومن عذاب النار') },
   { c: 'maghfira', src: 'رواه مسلم', t: g('اللهم اغفر له، وارفع درجته في المهديين، واخلفه في عقبه في الغابرين، واغفر لنا وله يا رب العالمين، وافسح له في قبره، ونوّر له فيه',
@@ -207,7 +207,7 @@ const TASBIH = ['استغفر الله', 'سبحان الله', 'الحمد لل
 const isFri = new Date().getDay() === 5;
 
 /* ورد اليوم: يتبدل كل يوم */
-const WIRD = [
+let WIRD = [
   { t: Q('59:10'), src: 'سورة الحشر: ١٠', q: 1 },
   { t: 'كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم', src: 'متفق عليه' },
   { t: Q('14:41'), src: 'سورة إبراهيم: ٤١', q: 1 },
@@ -287,7 +287,7 @@ const initMemorial = () => {
   $('#m-name').textContent = C.name || '';
   $('#m-name').hidden = !C.name;
   if (C.name) $('#m-kick').textContent = 'صدقة جارية على روح';
-  $('#m-dua').textContent = g('اللهم اغفر له وارحمه', 'اللهم اغفر لها وارحمها');
+  $('#m-dua').textContent = C.duaLine || g('اللهم اغفر له وارحمه', 'اللهم اغفر لها وارحمها');
   if (C.slug !== 'sample') $('#sample-tag').hidden = true;
   const ph = $('#m-photo');
   if (C.photo) {
@@ -336,7 +336,7 @@ const initMemorial = () => {
     $('#wird-src').textContent = w.src || '';
     $('#wird-copy').addEventListener('click', e => copyText(w.t + (w.src ? ' (' + w.src + ')' : ''), e.currentTarget, 'تم النسخ'));
   }
-  if (isFri && $('#friday')) { $('#friday').hidden = false; $('#fri-salawat').dataset.got = TASBIH.length - 1; }
+  if (isFri && $('#friday') && SECTIONS.friday !== false) { $('#friday').hidden = false; $('#fri-salawat').dataset.got = TASBIH.length - 1; }
 
   /* --- التنقل بين الأقسام --- */
   const views = ['home', 'azkar', 'duas', 'tasbih', 'quran', 'share'];
@@ -360,7 +360,8 @@ const initMemorial = () => {
     const au = C.audio && C.audio[set];
     $('#az-audio').innerHTML = au ? '<audio controls preload="none" src="' + esc(au) + '"></audio>' : '';
     const list = AZKAR[set];
-    const left = store.get(azKey(set), list.map(z => z.n));
+    let left = store.get(azKey(set), list.map(z => z.n));
+    if (!Array.isArray(left) || left.length !== list.length) left = list.map(z => z.n);
     const done = left.filter(n => n === 0).length;
     $('#az-bar').style.width = (100 * done / list.length) + '%';
     $('#az-prog').textContent = 'أكملت ' + done + ' من ' + list.length;
@@ -371,7 +372,8 @@ const initMemorial = () => {
     const c = e.target.closest('[data-i]');
     if (!c) return;
     const list = AZKAR[set];
-    const left = store.get(azKey(set), list.map(z => z.n));
+    let left = store.get(azKey(set), list.map(z => z.n));
+    if (!Array.isArray(left) || left.length !== list.length) left = list.map(z => z.n);
     const i = +c.dataset.i;
     if (left[i] === 0) return;
     left[i]--; store.set(azKey(set), left); addLight();
@@ -725,5 +727,51 @@ const standalone = window.matchMedia && matchMedia('(display-mode: standalone)')
 const iosTip = document.getElementById('ios-tip');
 if (iosTip && /iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) iosTip.hidden = false;
 
-if (document.body.dataset.page === 'memorial') initMemorial();
+/* ===== المحتوى من لوحة الإدارة (Firebase) ===== */
+let SECTIONS = {};
+const clean = arr => (Array.isArray(arr) ? arr : []).filter(x => x && !x.hidden && x.t);
+// المحتوى الأصلي، تستعمله لوحة الإدارة عند النقل أول مرة
+const DEFAULTS = JSON.parse(JSON.stringify({
+  name: C.name || '', duaLine: '', photo: C.photo || '',
+  foundation: C.foundation || { name: '', line: '', url: '' },
+  sections: { wird: true, hadith: true, foundation: true, friday: true, tree: true, audio: true, rot: true },
+  duas: DUAS.map(d => ({ c: d.c, t: d.t, src: d.src || '', q: !!d.q, hidden: false })),
+  azkar: {
+    morning: AZKAR.morning.map(z => ({ h: z.h || '', t: z.t, n: z.n, hidden: false })),
+    evening: AZKAR.evening.map(z => ({ h: z.h || '', t: z.t, n: z.n, hidden: false }))
+  },
+  wird: WIRD.map(w => ({ t: w.t, src: w.src || '', q: !!w.q, hidden: false })),
+  lines: (window.HERO_LINES || []).map(l => ({ t: l.t, s: l.s || '', q: !!l.q, hidden: false }))
+}));
+window.SADAQA_DEFAULTS = () => JSON.parse(JSON.stringify(DEFAULTS));
+window.SADAQA_DCATS = DCATS.filter(c => c[0] !== 'all');
+
+const applyContent = d => {
+  if (!d || typeof d !== 'object') return;
+  if (typeof d.name === 'string' && d.name.trim()) C.name = d.name.trim();
+  if (typeof d.duaLine === 'string' && d.duaLine.trim()) C.duaLine = d.duaLine.trim();
+  if (typeof d.photo === 'string') C.photo = d.photo;
+  if (d.foundation && typeof d.foundation === 'object') C.foundation = Object.assign({}, C.foundation, d.foundation);
+  if (Array.isArray(d.duas)) { const x = clean(d.duas); if (x.length) DUAS = x; }
+  if (d.azkar) ['morning', 'evening'].forEach(k => { if (Array.isArray(d.azkar[k])) { const x = clean(d.azkar[k]).map(z => Object.assign({}, z, { n: Math.max(1, +z.n || 1) })); if (x.length) AZKAR[k] = x; } });
+  if (Array.isArray(d.wird)) { const x = clean(d.wird); if (x.length) WIRD = x; }
+  if (Array.isArray(d.lines)) window.HERO_LINES = clean(d.lines);
+  if (d.sections && typeof d.sections === 'object') SECTIONS = d.sections;
+  Object.keys(SECTIONS).forEach(k => document.body.classList.toggle('off-' + k, SECTIONS[k] === false));
+};
+
+let started = false;
+const startSite = d => {
+  if (started) return; started = true;
+  try { applyContent(d); } catch (e) {}
+  applyBasics();
+  if (document.body.dataset.page === 'memorial') initMemorial();
+};
+window.__sadaqaStart = startSite;
+if (document.body.dataset.page === 'memorial' && C.firebase) {
+  // نستنو المحتوى من Firebase شوية، ولو تأخر نكمّلو بآخر نسخة محفوظة
+  setTimeout(() => startSite(store.get('sadaqa:content', null)), 4000);
+} else {
+  startSite(null);
+}
 }

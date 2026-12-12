@@ -23,6 +23,11 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <script>{let s=null;try{s=localStorage.getItem('sadaqa:sky')}catch(e){}const h=new Date().getHours();document.documentElement.dataset.sky=(s==='day'||s==='night')?s:((h>=4&&h<15)?'day':'night')}</script>
+<style>
+body.off-wird .wird,body.off-hadith .hadith,body.off-foundation #found,body.off-foundation #found-foot,body.off-tree .treebox,body.off-audio .listen,body.off-audio #qr-mode,body.off-rot #rot,body.off-rot .gline{display:none!important}
+body.off-wird.off-hadith .today{display:none}
+body.off-wird .today,body.off-hadith .today{grid-template-columns:minmax(0,1fr)}
+</style>
 </head>
 <body class="app" data-page="memorial">
 
@@ -535,6 +540,7 @@ body:has(.player:not([hidden])) .toast{bottom:calc(270px + env(safe-area-inset-b
 <script src="config.js"></script>
 <script src="quran-data.js"></script>
 <script src="app.js"></script>
+<script type="module" src="firebase-load.js"></script>
 <script>
 {
   const $ = s => document.querySelector(s);

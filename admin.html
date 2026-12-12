@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-sky="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة الإدارة | صدقة جارية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>{let s=null;try{s=localStorage.getItem('sadaqa:sky')}catch(e){}const h=new Date().getHours();document.documentElement.dataset.sky=(s==='day'||s==='night')?s:((h>=4&&h<15)?'day':'night')}</script>
+<style>
+body{padding-bottom:110px}
+.ad-top .wrap{min-height:62px}
+.ad-top .links a,.ad-top .links button{padding:8px 14px;border-radius:999px;text-decoration:none;font:600 15px/1 inherit;font-family:inherit;color:#fff;opacity:.85;background:none;border:0;cursor:pointer}
+.ad-top .links a:hover,.ad-top .links button:hover{opacity:1;background:rgba(255,255,255,.16)}
+.login{max-width:420px;margin:clamp(30px,8vh,90px) auto 0}
+.login h1{font-size:30px;margin-bottom:6px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-weight:700;font-size:15px}
+.field input,.field textarea,.field select{width:100%;font:16px/1.6 inherit;font-family:inherit;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.field textarea{min-height:110px;resize:vertical;font-family:var(--qfont);font-size:19px;line-height:1.9}
+.field small{color:var(--mut)}
+.err{color:#c0392b;font-weight:600;min-height:1.4em;margin:0 0 10px}
+:root[data-sky=night] .err{color:#ff9b8a}
+.okmsg{color:#2e7d4f;font-weight:600}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tabs-a{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 18px}
+.tabs-a button{border:0;background:var(--sf);color:var(--ink);font:600 15px/1 inherit;font-family:inherit;padding:12px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.tabs-a button[aria-pressed=true]{background:var(--blue);color:#fff}
+.tabs-a small{opacity:.7;font-size:12px}
+.notice{background:var(--sun);color:var(--on-sun);border-radius:24px;padding:18px 20px;margin:16px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.notice b{display:block;font-size:17px}
+.notice .btn{background:var(--on-sun);color:var(--sun)}
+.ltools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.ltools input,.ltools select{font:16px inherit;font-family:inherit;min-height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--sf);color:var(--ink)}
+.ltools input{flex:1 1 220px}
+.items{display:grid;gap:10px}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--sf);border-radius:20px;padding:14px 16px;border:1px solid transparent}
+.it.hid{opacity:.55;border-style:dashed;border-color:var(--line)}
+.it .no{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--sf2);font-weight:700;font-size:14px}
+.it .tx{font-family:var(--qfont);font-size:18px;line-height:1.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.it .mt{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chipm{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--sf2);color:var(--mut)}
+.chipm.h{background:#c0392b;color:#fff}
+.acts-i{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:180px}
+.ib{width:38px;height:38px;border-radius:12px;border:0;background:var(--sf2);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.ib svg{width:18px;height:18px}
+.ib:hover{background:var(--blue);color:#fff}
+.ib.del.arm{background:#c0392b;color:#fff;width:auto;padding:0 10px;font:600 13px/1 inherit;font-family:inherit}
+.editor{background:var(--sf);border:2px solid var(--blue);border-radius:24px;padding:18px;margin-bottom:14px}
+.editor h3{margin-bottom:12px}
+.ed-btns{display:flex;flex-wrap:wrap;gap:8px}
+.chk{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;margin-bottom:14px}
+.chk input{width:22px;height:22px;accent-color:var(--blue)}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--sf);border-radius:20px;padding:14px 18px;margin-bottom:10px}
+.tog b{display:block}
+.tog span{color:var(--mut);font-size:14px}
+.sw{position:relative;width:56px;height:32px;flex:none}
+.sw input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.sw i{position:absolute;inset:0;border-radius:999px;background:var(--sf2);transition:background .2s;pointer-events:none}
+.sw i::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .2s}
+.sw input:checked+i{background:var(--blue)}
+.sw input:checked+i::after{transform:translateX(-24px)}
+.sw input:focus-visible+i{outline:3px solid var(--sun);outline-offset:2px}
+.ph{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ph img,.ph .noimg{width:96px;height:96px;border-radius:24px;object-fit:cover;background:var(--sf2);display:grid;place-items:center;color:var(--mut);font-size:13px}
+.savebar{position:fixed;inset:auto 0 0 0;z-index:40;background:var(--dock);color:#fff;padding:12px max(16px,4vw) calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.savebar .st{font-weight:600}
+.savebar .st.dirty{color:var(--sun)}
+.savebar .btn{background:var(--sun);color:var(--on-sun)}
+.savebar .btn[disabled]{opacity:.5}
+.empty-l{color:var(--mut);text-align:center;padding:30px}
+.ad-top .wrap{flex-wrap:nowrap}
+.ad-top .brand{font-size:18px;white-space:nowrap}
+@media (max-width:640px){.it{grid-template-columns:auto minmax(0,1fr)}.acts-i{grid-column:1/-1;max-width:none;justify-content:flex-start}.ad-top .links a,.ad-top .links button{padding:8px 8px;font-size:14px}}
+</style>
+</head>
+<body data-page="admin">
+
+<header class="top ad-top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#e6c79a"/><circle cx="20" cy="13" r="9" fill="currentColor" opacity=".25"/></svg>لوحة الإدارة</a>
+    <nav class="links">
+      <a href="index.html" target="_blank" rel="noopener">عرض الموقع</a>
+      <button type="button" id="logout" hidden>خروج</button>
+    </nav>
+    <button class="mode" type="button" id="mode" aria-label="تغيير لون الصفحة" title="داكن / فاتح"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- تسجيل الدخول -->
+  <section class="login panel" id="v-login">
+    <h1>تسجيل الدخول</h1>
+    <p class="mut">ادخل بالإيميل وكلمة السر اللي سجلتهم في Firebase.</p>
+    <form id="login-form" novalidate>
+      <div class="field"><label for="l-email">الإيميل</label><input id="l-email" type="email" autocomplete="username" required dir="ltr"></div>
+      <div class="field"><label for="l-pass">كلمة السر</label><input id="l-pass" type="password" autocomplete="current-password" required dir="ltr"></div>
+      <p class="err" id="l-err" role="alert"></p>
+      <button class="btn pri" type="submit" id="l-btn" style="width:100%">دخول</button>
+    </form>
+    <p style="margin:14px 0 0;text-align:center"><button class="btn" type="button" id="l-reset" style="background:none;min-height:40px;font-size:14px">نسيت كلمة السر؟</button></p>
+  </section>
+
+  <!-- اللوحة -->
+  <section id="v-panel" hidden>
+    <div class="notice" id="import-box" hidden>
+      <div><b>المحتوى لسه ما انتقلش لـ Firebase</b><span>اضغط الزر باش ننقلو كل الأدعية والأذكار والمعلومات الحالية للوحة، وبعدها اضغط «حفظ ونشر».</span></div>
+      <button class="btn" type="button" id="import-btn">نقل المحتوى الحالي</button>
+    </div>
+    <div class="tabs-a" role="group" aria-label="أقسام اللوحة" id="ad-tabs"></div>
+    <div id="ad-body"></div>
+  </section>
+</main>
+
+<div class="savebar" id="savebar" hidden>
+  <span class="st" id="save-st">كل شي محفوظ</span>
+  <button class="btn" type="button" id="save-btn" disabled>حفظ ونشر</button>
+</div>
+
+<script src="config.js"></script>
+<script src="quran-data.js"></script>
+<script src="app.js"></script>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
