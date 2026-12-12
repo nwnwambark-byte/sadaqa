@@ -14,7 +14,7 @@ window.SADAQA = {
 
   // صورة: ارفعها في مجلد images واكتب مسارها، مثلًا "images/photo.jpg"
   // اتركها فارغة "" فيظهر هلال بدل الصورة
-  photo: "photo.jpg",
+  photo: "photo-cut.png",
 
   // فيديوهات يوتيوب: اكتب معرّف الفيديو فقط
   // مثال: الرابط https://www.youtube.com/watch?v=ABC123xyz  ←  المعرّف هو ABC123xyz
