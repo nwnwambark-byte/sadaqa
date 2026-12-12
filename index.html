@@ -104,9 +104,9 @@ body.off-wird .today,body.off-hadith .today{grid-template-columns:minmax(0,1fr)}
 :root[data-sky=night] .tree{--soil:#34463d}
 .tree .new{animation:grow .5s cubic-bezier(.2,.9,.3,1.4);transform-box:fill-box;transform-origin:center}
 @keyframes grow{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
-.tinfo{display:grid;justify-items:center;text-align:center;gap:6px;width:clamp(190px,48vw,230px);margin-bottom:clamp(22px,3vw,44px);padding:14px 18px;border-radius:24px;background:color-mix(in srgb,var(--sky2) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.tcount b{font:800 clamp(40px,5.5vw,60px)/1 "Tajawal",sans-serif;color:var(--hacc);font-variant-numeric:tabular-nums}
-.tcount span{display:block;font-weight:700}
+.tinfo{display:grid;justify-items:center;text-align:center;gap:6px;width:clamp(190px,48vw,250px);margin-bottom:clamp(22px,3vw,44px);padding:14px 18px;border-radius:24px;background:color-mix(in srgb,var(--sky2) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tcount b{font:800 clamp(38px,4.6vw,52px)/1 "Tajawal",sans-serif;color:var(--hacc);font-variant-numeric:tabular-nums}
+.tcount span{display:block;font-weight:700;font-size:15px;line-height:1.45;margin-top:4px}
 .tstage{font-size:14px;opacity:.85;white-space:nowrap}
 #tree-tap{min-width:150px;font-size:17px;font-weight:800;box-shadow:0 10px 24px -12px rgba(0,0,0,.45)}
 .lamp-count{font-size:13px;opacity:.8}
@@ -175,7 +175,7 @@ body.off-wird .today,body.off-hadith .today{grid-template-columns:minmax(0,1fr)}
       <div class="treebox">
         <div class="fig"><svg class="lantern tree" id="tree" viewBox="0 0 200 200" role="img" aria-label="شجرة تكبر مع كل استغفار"></svg></div>
         <div class="tinfo">
-          <div class="tcount"><b id="tree-n">0</b><span>استغفار</span></div>
+          <div class="tcount"><b id="tree-n">0</b><span id="tree-lbl">استغفار</span></div>
           <span class="tstage" id="tree-stage"></span>
           <button class="btn pri" type="button" id="tree-tap">استغفر الله</button>
           <div class="lamp-count"><span class="mut"></span> <b id="my-count">0</b></div>

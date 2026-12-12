@@ -228,6 +228,9 @@ let WIRD = [
 
 /* ===== شجرة الاستغفار: تكبر مع كل "استغفر الله" ===== */
 const treeStage = n => n === 0 ? 'بذرة تستنى أول استغفار' : n < 33 ? 'نبتة صغيرة' : n < 100 ? 'شجيرة تكبر' : n < 330 ? 'شجرة' : 'شجرة مزهرة';
+// الشجرة المشتركة: مراحل أكبر لأن العدد من كل الزوار (نبتة لين 300، شجيرة لين 1000، شجرة لين 3000، بعدها تزهر)
+const sharedStage = n => n === 0 ? 'بذرة تستنى أول استغفار' : n < 300 ? 'نبتة صغيرة' : n < 1000 ? 'شجيرة تكبر' : n < 3000 ? 'شجرة' : 'شجرة مزهرة';
+const sharedScale = n => n < 300 ? n * 33 / 300 : n < 1000 ? 33 + (n - 300) * 67 / 700 : n < 3000 ? 100 + (n - 1000) * 230 / 2000 : 330 + (n - 3000) * 33 / 300;
 const drawTree = n => {
   const G = 186, g = Math.min(1, n / 330);
   const rnd = i => { let s = (i + 1) * 9301 % 2147483647; const r = () => (s = s * 16807 % 2147483647) / 2147483647; return [r(), r(), r(), r()]; };
@@ -303,7 +306,7 @@ const initMemorial = () => {
   let total = store.get(key('total'), 0);
   const lamp = $('.lantern');
   const glow = () => {
-    $('#my-count').textContent = total.toLocaleString('en-US');
+    const mc = $('#my-count'); if (mc) mc.textContent = total.toLocaleString('en-US');
     lamp.style.setProperty('--glow', (0.25 + 0.75 * Math.min(1, total / 500)).toFixed(3));
   };
   const addLight = () => { total++; store.set(key('total'), total); glow(); };
@@ -440,13 +443,28 @@ const initMemorial = () => {
     renderTree();
   };
   const step = d => { tb.i = (tb.i + d + TASBIH.length) % TASBIH.length; renderTb(); };
+  // استغفارك أنت (ما يتصفرش مع زر التصفير في المسبحة)
+  let mine = store.get(key('mine'), tb.c[0]);
+  let lastDrawn = -1;
   function renderTree() {
     const el = $('#tree'); if (!el) return;
-    const n = tb.c[0];
-    el.innerHTML = drawTree(n);
+    const sh = window.__treeShared;
+    const all = sh != null;
+    const n = all ? sh : tb.c[0];
+    const d = all ? (n > 0 ? Math.max(1, Math.floor(sharedScale(n))) : 0) : n;
+    if (d !== lastDrawn) { el.innerHTML = drawTree(d); lastDrawn = d; }
     $('#tree-n').textContent = n.toLocaleString('en-US');
-    $('#tree-stage').textContent = treeStage(n);
+    $('#tree-stage').textContent = all ? sharedStage(n) : treeStage(n);
+    $('#tree-lbl').textContent = all ? g('استغفار لروحه من الجميع', 'استغفار لروحها من الجميع') : 'استغفار';
+    const lc = $('.lamp-count');
+    lc.innerHTML = all ? 'منها <b>' + mine.toLocaleString('en-US') + '</b> منك' : '<span class="mut">' + g('تسبيحاتك وأذكارك لروحه', 'تسبيحاتك وأذكارك لروحها') + '</span> <b id="my-count">' + total.toLocaleString('en-US') + '</b>';
   }
+  window.__treeRender = renderTree;
+  const istighfar = () => {
+    mine++; store.set(key('mine'), mine);
+    if (window.__treeShared != null) window.__treeShared++;
+    if (window.__treeAdd) window.__treeAdd(1);
+  };
   const treeTap = $('#tree-tap');
   const orb = () => {
     const hero = document.querySelector('.hero'); if (!hero || !treeTap) return;
@@ -458,12 +476,13 @@ const initMemorial = () => {
   };
   if (treeTap) treeTap.addEventListener('click', () => {
     orb();
-    tb.c[0]++; addLight();
+    tb.c[0]++; addLight(); istighfar();
     buzz(tb.c[0] % 100 === 0 ? [80, 60, 80] : tb.c[0] % 10 === 0 ? 60 : 12);
     renderTb();
   });
   $('#tb-bead').addEventListener('click', () => {
     tb.c[tb.i]++; addLight();
+    if (tb.i === 0) istighfar();
     const n = tb.c[tb.i];
     buzz(n % 100 === 0 ? [80, 60, 80] : n % 33 === 0 ? 120 : 12);
     renderTb();
