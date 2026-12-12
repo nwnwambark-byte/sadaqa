@@ -57,8 +57,8 @@
 
 <!-- ============ الرئيسية ============ -->
 <style>
-.hero{--sky1:#c4d6e4;--sky2:#eef2f4;--m1:#b7c8d6;--m2:#93abc0;--m3:#7d9bb6;--water:#e3f0ec;--sunc:#f3d9a4;--cloud:#ffffff;--htext:#24323d;--hacc:#3d5d7a;position:relative;color:var(--htext);border-radius:0 0 clamp(32px,5vw,64px) clamp(32px,5vw,64px);overflow:hidden;isolation:isolate;background:var(--sky2)}
-:root[data-sky=night] .hero{--sky1:#0e1620;--sky2:#25323e;--m1:#2e3f50;--m2:#243444;--m3:#1b2733;--water:#8fb1ae;--sunc:#efe3c4;--cloud:#3c4c4c;--htext:#eef0e8;--hacc:#e6c79a}
+.hero{--sky1:#c4d6e4;--sky2:#f4ecdc;--m1:#b7c8d6;--m2:#93abc0;--m3:#7d9bb6;--water:#e3f0ec;--sunc:#f3d9a4;--cloud:#ffffff;--htext:#24323d;--hacc:#3d5d7a;--gold1:#d9a94e;--glow1:rgba(240,196,110,.45);position:relative;color:var(--htext);border-radius:0 0 clamp(32px,5vw,64px) clamp(32px,5vw,64px);overflow:hidden;isolation:isolate;background:var(--sky2)}
+:root[data-sky=night] .hero{--gold1:#e9c27a;--glow1:rgba(233,194,122,.32);--sky1:#0e1620;--sky2:#2d2f3b;--m1:#2e3f50;--m2:#243444;--m3:#1b2733;--water:#8fb1ae;--sunc:#efe3c4;--cloud:#3c4c4c;--htext:#eef0e8;--hacc:#e6c79a}
 .scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .scene .day{opacity:1;transition:opacity .6s}.scene .night{opacity:0;transition:opacity .6s}
 :root[data-sky=night] .scene .day{opacity:0}:root[data-sky=night] .scene .night{opacity:1}
@@ -70,7 +70,8 @@
 .who{display:grid;justify-items:start;gap:10px;align-self:center;padding-bottom:clamp(40px,6vw,80px)}
 .photo{width:clamp(110px,14vw,150px);aspect-ratio:1;border-radius:32px;overflow:hidden;border:5px solid #fff;transform:rotate(-5deg);box-shadow:0 16px 30px -12px rgba(0,0,0,.35);background:var(--sun)}
 .photo>*{width:100%;height:100%;object-fit:cover;display:block}
-.kick{font-weight:700;font-size:17px;color:var(--hacc)}
+.kick{font-weight:700;font-size:17px;color:#a2762a}
+:root[data-sky=night] .kick{color:var(--gold1)}
 .who h1{margin:0;font-size:clamp(38px,5.4vw,76px);line-height:1.12;max-width:12em}
 #m-dua{font:800 clamp(38px,6.4vw,78px)/1.1 "Tajawal",sans-serif;letter-spacing:-.02em;text-wrap:balance}
 .who:has(#m-name:not([hidden])) #m-dua{font-size:clamp(22px,3vw,32px);font-weight:700;color:var(--hacc)}
@@ -78,6 +79,23 @@
 .treebox{display:grid;grid-template-columns:clamp(140px,20vw,270px) auto;justify-content:center;align-items:end;gap:clamp(10px,2vw,24px)}
 .treebox .fig{width:100%;aspect-ratio:1;margin-bottom:-2px}
 .tree{--soil:#b9ceb2}
+.tree .sway{transform-box:view-box;transform-origin:100px 186px;animation:sway 7s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.3deg)}}
+.tree .fall{transform-box:view-box;opacity:0;animation:leaf 10.5s ease-in infinite}
+@keyframes leaf{0%{opacity:0;transform:translate(0,0) rotate(0)}8%{opacity:1}85%{opacity:.9}100%{opacity:0;transform:translate(-28px,92px) rotate(200deg)}}
+.treebox .fig{position:relative}
+.treebox .fig::before{content:"";position:absolute;inset:-12% -18% 0;background:radial-gradient(closest-side,var(--glow1),transparent);z-index:-1;pointer-events:none}
+.motes{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.motes i{position:absolute;bottom:-12px;width:var(--s);height:var(--s);border-radius:50%;background:var(--gold1);box-shadow:0 0 10px 3px var(--glow1);opacity:0;animation:mote linear infinite}
+@keyframes mote{0%{opacity:0;transform:translate(0,0)}12%{opacity:.85}50%{transform:translate(14px,-46vh)}88%{opacity:.6}100%{opacity:0;transform:translate(-8px,-92vh)}}
+.orb{position:absolute;z-index:3;width:14px;height:14px;margin:-7px;border-radius:50%;background:radial-gradient(#fffaf0,var(--gold1) 55%,transparent 70%);box-shadow:0 0 18px 6px var(--glow1);pointer-events:none;animation:orb 2.5s ease-out forwards}
+@keyframes orb{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1;transform:translateY(-30px) scale(1)}100%{opacity:0;transform:translateY(-260px) scale(.4)}}
+.hero .wrap{position:relative;z-index:1}
+.gline{display:block;width:72px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--gold1),transparent);margin:4px 0}
+.rot{min-height:3.4em;opacity:0;transform:translateY(6px);transition:opacity .9s,transform .9s}
+.rot.in{opacity:1;transform:none}
+.rot p{margin:0;font:400 clamp(19px,2.2vw,24px)/1.8 var(--qfont);color:var(--htext)}
+.rot span{font-size:13px;color:var(--hacc)}
 :root[data-sky=night] .tree{--soil:#34463d}
 .tree .new{animation:grow .5s cubic-bezier(.2,.9,.3,1.4);transform-box:fill-box;transform-origin:center}
 @keyframes grow{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
@@ -138,12 +156,15 @@
       <g class="cloud c2" fill="var(--cloud)" opacity=".7"><ellipse cx="0" cy="235" rx="90" ry="22"/><ellipse cx="46" cy="219" rx="50" ry="24"/></g>
       <g class="cloud c3" fill="var(--cloud)" opacity=".6"><ellipse cx="0" cy="360" rx="80" ry="18"/><ellipse cx="38" cy="346" rx="44" ry="20"/></g>
     </svg>
+    <div class="motes" id="motes" aria-hidden="true"></div>
     <div class="wrap">
       <div class="who">
         <div class="photo" id="m-photo"></div>
         <span class="kick" id="m-kick">صدقة جارية</span>
         <h1 id="m-name">&nbsp;</h1>
         <div id="m-dua">&nbsp;</div>
+        <span class="gline" aria-hidden="true"></span>
+        <div class="rot" id="rot" aria-live="polite"><p id="rot-t"></p><span id="rot-s"></span></div>
         <span class="sample" id="sample-tag">بيانات تجريبية، تتبدل من ملف config.js</span>
       </div>
       <div class="treebox">

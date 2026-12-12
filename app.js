@@ -244,8 +244,9 @@ const drawTree = n => {
       const y = G - h + 6 + i * (h - 10) / L, side = i % 2 ? 1 : -1;
       p += '<g class="' + (i === L - 1 ? 'new' : '') + '"><ellipse cx="' + (100 + side * 8) + '" cy="' + y.toFixed(1) + '" rx="8" ry="3.6" fill="' + greens[i % 4] + '" transform="rotate(' + (side * -28) + ' ' + (100 + side * 8) + ' ' + y.toFixed(1) + ')"/></g>';
     }
-    return s + big(p);
+    return s + big('<g class="sway">' + p + '</g>');
   }
+  const soil = s; s = '';
   const h = 56 + 64 * g, top = G - h, tw = 4 + 7 * g;
   const cy = top + 8, rx = 34 + 40 * g, ry = 26 + 22 * g;
   s += '<path d="M' + (100 - tw) + ' ' + G + 'C' + (100 - tw * .6) + ' ' + (G - h * .4) + ' ' + (100 - tw * .45) + ' ' + (top + 30) + ' 100 ' + (top + 18) + 'C' + (100 + tw * .45) + ' ' + (top + 30) + ' ' + (100 + tw * .6) + ' ' + (G - h * .4) + ' ' + (100 + tw) + ' ' + G + 'Z" fill="#7a5a3c"/>';
@@ -269,7 +270,12 @@ const drawTree = n => {
     const x = 100 + Math.cos(ang) * rr * rx, y = cy + Math.sin(ang) * rr * ry;
     s += '<g class="' + (i === F - 1 ? 'new' : '') + '"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (3 + d * 1.4).toFixed(1) + '" fill="#f6eedf"/><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="1.4" fill="#e6c79a"/></g>';
   }
-  return s;
+  // أوراق تطيح بهدوء من الشجرة
+  let fall = '';
+  if (n >= 60) [[-.5, 0], [.4, 3.5], [.1, 7]].forEach(([dx, delay], i) => {
+    fall += '<g class="fall" style="animation-delay:' + delay + 's"><ellipse cx="' + (100 + dx * rx).toFixed(1) + '" cy="' + (cy + ry * .5).toFixed(1) + '" rx="4.6" ry="2.3" fill="' + greens[(i + 1) % 4] + '"/></g>';
+  });
+  return soil + '<g class="sway">' + s + '</g>' + fall;
 };
 window.drawTree = drawTree;
 // شجرة ثابتة في الصفحة الرئيسية للموقع
@@ -302,6 +308,23 @@ const initMemorial = () => {
   };
   const addLight = () => { total++; store.set(key('total'), total); glow(); };
   glow();
+
+  /* --- نقاط نور تطفو في المساحة اللي فوق --- */
+  const motes = $('#motes');
+  if (motes) motes.innerHTML = Array.from({ length: 16 }, (_, i) => '<i style="left:' + ((i * 61) % 100) + '%;animation-duration:' + (14 + (i * 7) % 12) + 's;animation-delay:-' + ((i * 5) % 20) + 's;--s:' + (3 + (i % 4)) + 'px"></i>').join('');
+
+  /* --- سطر يتبدل تحت الاسم --- */
+  const HL = window.HERO_LINES || [];
+  if (HL.length && $('#rot-t')) {
+    let hi = 0;
+    const showLine = () => {
+      const l = HL[hi % HL.length]; const box = $('#rot');
+      box.classList.remove('in'); void box.offsetWidth;
+      $('#rot-t').textContent = l.t; $('#rot-t').classList.toggle('mq', !!l.q);
+      $('#rot-s').textContent = l.s || ''; box.classList.add('in'); hi++;
+    };
+    showLine(); setInterval(showLine, 7000);
+  }
 
   /* --- ورد اليوم + الجمعة --- */
   const now = new Date();
@@ -423,7 +446,16 @@ const initMemorial = () => {
     $('#tree-stage').textContent = treeStage(n);
   }
   const treeTap = $('#tree-tap');
+  const orb = () => {
+    const hero = document.querySelector('.hero'); if (!hero || !treeTap) return;
+    const hb = hero.getBoundingClientRect(), bb = treeTap.getBoundingClientRect();
+    const o = document.createElement('span'); o.className = 'orb';
+    o.style.left = (bb.left - hb.left + bb.width / 2 + (Math.random() * 40 - 20)) + 'px';
+    o.style.top = (bb.top - hb.top) + 'px';
+    hero.appendChild(o); setTimeout(() => o.remove(), 2600);
+  };
   if (treeTap) treeTap.addEventListener('click', () => {
+    orb();
     tb.c[0]++; addLight();
     buzz(tb.c[0] % 100 === 0 ? [80, 60, 80] : tb.c[0] % 10 === 0 ? 60 : 12);
     renderTb();
