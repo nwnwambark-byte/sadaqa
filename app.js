@@ -149,16 +149,18 @@ const drawTree = n => {
   const rnd = i => { let s = (i + 1) * 9301 % 2147483647; const r = () => (s = s * 16807 % 2147483647) / 2147483647; return [r(), r(), r(), r()]; };
   const greens = ['#5e8a63', '#7aa37c', '#4f7a57', '#93b98f'];
   let s = '<ellipse cx="100" cy="' + (G + 5) + '" rx="74" ry="10" fill="var(--soil)"/>';
-  if (n === 0) return s + '<ellipse cx="100" cy="' + (G - 2) + '" rx="8" ry="5.5" fill="#8a6a45"/><path d="M100 ' + (G - 7) + 'q2 -6 6 -7" stroke="#7aa37c" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  const big = inner => '<g transform="translate(100 ' + G + ') scale(1.9) translate(-100 -' + G + ')">' + inner + '</g>';
+  if (n === 0) return s + big('<ellipse cx="100" cy="' + (G - 2) + '" rx="8" ry="5.5" fill="#8a6a45"/><path d="M100 ' + (G - 7) + 'q2 -6 6 -7" stroke="#7aa37c" stroke-width="2.4" fill="none" stroke-linecap="round"/>');
   if (n < 33) {
     const h = 16 + n * 1.15;
-    s += '<path d="M100 ' + G + 'Q97 ' + (G - h / 2) + ' 100 ' + (G - h) + '" stroke="#5e7d52" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
+    let p = '';
+    p += '<path d="M100 ' + G + 'Q97 ' + (G - h / 2) + ' 100 ' + (G - h) + '" stroke="#5e7d52" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
     const L = Math.min(8, 2 + Math.floor(n / 4));
     for (let i = 0; i < L; i++) {
       const y = G - h + 6 + i * (h - 10) / L, side = i % 2 ? 1 : -1;
-      s += '<ellipse class="' + (i === L - 1 ? 'new' : '') + '" cx="' + (100 + side * 8) + '" cy="' + y.toFixed(1) + '" rx="8" ry="3.6" fill="' + greens[i % 4] + '" transform="rotate(' + (side * -28) + ' ' + (100 + side * 8) + ' ' + y.toFixed(1) + ')"/>';
+      p += '<g class="' + (i === L - 1 ? 'new' : '') + '"><ellipse cx="' + (100 + side * 8) + '" cy="' + y.toFixed(1) + '" rx="8" ry="3.6" fill="' + greens[i % 4] + '" transform="rotate(' + (side * -28) + ' ' + (100 + side * 8) + ' ' + y.toFixed(1) + ')"/></g>';
     }
-    return s;
+    return s + big(p);
   }
   const h = 56 + 64 * g, top = G - h, tw = 4 + 7 * g;
   const cy = top + 8, rx = 34 + 40 * g, ry = 26 + 22 * g;
@@ -175,7 +177,7 @@ const drawTree = n => {
   for (let i = 0; i < L; i++) {
     const [a, b, c] = rnd(i), ang = a * Math.PI * 2, rr = Math.sqrt(b) * .95;
     const x = 100 + Math.cos(ang) * rr * rx, y = cy + Math.sin(ang) * rr * ry;
-    s += '<ellipse class="' + (i === L - 1 ? 'new' : '') + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="5.4" ry="2.7" fill="' + greens[i % 4] + '" transform="rotate(' + Math.round(c * 180) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"/>';
+    s += '<g class="' + (i === L - 1 ? 'new' : '') + '"><ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="5.4" ry="2.7" fill="' + greens[i % 4] + '" transform="rotate(' + Math.round(c * 180) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"/></g>';
   }
   const F = n >= 330 ? Math.min(36, Math.floor((n - 330) / 15) + 1) : 0;
   for (let i = 0; i < F; i++) {

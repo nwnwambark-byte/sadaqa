@@ -37,5 +37,5 @@ window.SADAQA = {
   reciter: { name: "ماهر المعيقلي", server: "https://cdn.mp3quran.net/audio/maher-muaiqly/r1/" },
 
   // رابط الصفحة بعد النشر (اختياري). لو فارغ يستعمل الرابط الحالي
-  siteUrl: ""
+  siteUrl: "https://nwnwambark-byte.github.io/sadaqa/"
 };
