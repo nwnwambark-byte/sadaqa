@@ -1,0 +1,77 @@
+/* VOICE   bold and modern, still respectful: big type, flat saturated fields, confident shapes
+   IDEA    a modern app poster: a calm sage band with a soft sun that brightens with every dhikr
+   PICTURE the sun of light in the hero, athkar as full-screen stories, a giant tap-anywhere counter
+   COLOUR  soft light blue dominant, honey sand accent, dusty rose support; warm paper by day, soft green-charcoal by night (easy on the eyes)
+   TYPE    Tajawal 800 for display, Tajawal 400 for text, Scheherazade New for Quran and athkar (Amiri Quran as an option)
+   LAYOUT  full-bleed blue hero, bold coloured tiles below, ink pill dock at the bottom on every screen */
+:root{--bg:#f4f6f7;--sf:#e9edf0;--sf2:#dde3e8;--ink:#26323b;--mut:#5b6873;--blue:#577a97;--blue2:#7d9bb6;--sun:#e6c79a;--pink:#ece2d0;--on-blue:#ffffff;--line:rgba(38,50,59,.1);--dock:#26323b;--glow:.35;--fs:1;--on-sun:#26323b;--qfont:"Scheherazade New","Amiri Quran","Traditional Arabic",serif;--gold:#5f84a3;--gold2:#e6c79a;--on-gold:#ffffff;color-scheme:light}
+:root[data-sky=night]{--bg:#1a2128;--sf:#222b33;--sf2:#2b3640;--ink:#e9ecef;--mut:#a6b1bb;--blue:#3f5c75;--blue2:#8aa6bf;--line:rgba(233,236,239,.1);--dock:#2b3640;--gold:#e6c79a;--gold2:#efd9b4;--on-gold:#26323b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(16px * var(--fs))/1.75 "Tajawal","IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;transition:background .4s,color .4s}
+h1,h2,h3{font-family:"Tajawal",sans-serif;line-height:1.15;margin:0 0 .4em;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,84px)}
+h2{font-size:clamp(28px,4vw,44px)}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(28px,4vw,60px)}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.quran{font-family:var(--qfont);font-size:calc(21px * var(--fs));line-height:2}
+.mq{font-family:var(--qfont);line-height:2.2}
+:root[data-qf=amiri]{--qfont:"Amiri Quran","Scheherazade New",serif}
+.panel{background:var(--sf);border-radius:32px;padding:clamp(18px,3vw,30px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 24px;border-radius:999px;border:0;background:var(--sf2);color:var(--ink);font:600 16px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.96)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn.pri{background:var(--sun);color:#26323b}
+.btn.ink{background:var(--ink);color:var(--bg)}
+.btn svg{width:20px;height:20px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--blue);color:var(--on-blue)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:66px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px/1 "Tajawal",sans-serif;margin-inline-end:auto}
+.brand svg{width:32px;height:32px}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:600;opacity:.8}
+.links a:hover,.links a[aria-current]{opacity:1;background:rgba(255,255,255,.16)}
+.mode{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .2s}
+.mode:hover{transform:rotate(-15deg)}
+.mode svg{width:21px;height:21px;grid-area:1/1}
+.i-sun{display:none}
+:root[data-sky=night] .i-moon{display:none}
+:root[data-sky=night] .i-sun{display:block}
+.fs{font:800 18px/1 "Tajawal",sans-serif}
+.fs small{font-size:12px;color:var(--sun);margin-inline-start:1px}
+
+/* ink dock */
+body.app{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+.tabs{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:2px;padding:7px;width:min(calc(100% - 24px),560px);background:var(--dock);border-radius:999px;box-shadow:0 18px 40px -14px rgba(38,50,59,.55)}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:56px;border-radius:999px;text-decoration:none;color:rgba(255,255,255,.62);font-size:12px;font-weight:600;transition:background .2s,color .2s}
+.tabs a svg{width:22px;height:22px}
+.tabs a:hover{color:#fff}
+.tabs a[aria-current]{background:var(--sun);color:#26323b}
+.tabs .lg{display:none}
+@media (min-width:900px){.tabs{width:min(calc(100% - 24px),760px)}.tabs a{flex-direction:row;gap:8px;font-size:15px}.tabs .lg{display:inline}.tabs .sm{display:none}}
+@media (max-width:420px){.tabs{padding:5px}.tabs a{font-size:11px}.tabs a svg{width:20px;height:20px}}
+
+/* footer */
+.foot .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;padding-block:30px}
+.fmeta{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.foot nav{display:flex;gap:16px;flex-wrap:wrap}
+.foot nav a{color:var(--mut);text-decoration:none;font-weight:600}
+.foot nav a:hover{color:var(--ink)}
+
+/* sun of light (keeps the .lantern hooks used by app.js) */
+.lantern{width:100%;height:100%;overflow:visible}
+.lantern .lit{opacity:var(--glow);transition:opacity .6s}
+.lantern .halo{opacity:calc(var(--glow) * .9);transition:opacity .6s}
+.lantern .rays{transform-origin:100px 100px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
