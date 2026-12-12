@@ -8,6 +8,7 @@
 :root[data-sky=night]{--bg:#1a2128;--sf:#222b33;--sf2:#2b3640;--ink:#e9ecef;--mut:#a6b1bb;--blue:#3f5c75;--blue2:#8aa6bf;--line:rgba(233,236,239,.1);--dock:#2b3640;--gold:#e6c79a;--gold2:#efd9b4;--on-gold:#26323b;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+button,.btn,a,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:calc(16px * var(--fs))/1.75 "Tajawal","IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;transition:background .4s,color .4s}
 h1,h2,h3{font-family:"Tajawal",sans-serif;line-height:1.15;margin:0 0 .4em;font-weight:800;letter-spacing:-.02em;text-wrap:balance}

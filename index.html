@@ -62,7 +62,7 @@
 .scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .scene .day{opacity:1;transition:opacity .6s}.scene .night{opacity:0;transition:opacity .6s}
 :root[data-sky=night] .scene .day{opacity:0}:root[data-sky=night] .scene .night{opacity:1}
-.cloud{animation:drift 120s linear infinite;animation-delay:-50s}.cloud.c2{animation-duration:160s;animation-delay:-100s}
+.cloud{animation:drift 120s linear infinite;animation-delay:-50s}.cloud.c2{animation-duration:160s;animation-delay:-100s}.cloud.c3{animation-duration:200s;animation-delay:-20s}
 @keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(2660px)}}
 .stars circle{animation:tw 3s ease-in-out infinite}.stars circle:nth-child(3n){animation-delay:-1s}.stars circle:nth-child(3n+1){animation-delay:-2s}
 @keyframes tw{50%{opacity:.25}}
@@ -77,13 +77,14 @@
 .sample{font-size:13px;border:1px dashed currentColor;border-radius:999px;padding:2px 12px;opacity:.7}
 .treebox{display:grid;grid-template-columns:clamp(140px,20vw,270px) auto;justify-content:center;align-items:end;gap:clamp(10px,2vw,24px)}
 .treebox .fig{width:100%;aspect-ratio:1;margin-bottom:-2px}
-.tree{--soil:var(--m3)}
+.tree{--soil:#b9ceb2}
+:root[data-sky=night] .tree{--soil:#34463d}
 .tree .new{animation:grow .5s cubic-bezier(.2,.9,.3,1.4);transform-box:fill-box;transform-origin:center}
 @keyframes grow{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
-.tinfo{display:grid;justify-items:center;text-align:center;gap:6px;min-width:min(200px,48vw);margin-bottom:clamp(22px,3vw,44px);padding:14px 18px;border-radius:24px;background:color-mix(in srgb,var(--sky2) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tinfo{display:grid;justify-items:center;text-align:center;gap:6px;width:clamp(190px,48vw,230px);margin-bottom:clamp(22px,3vw,44px);padding:14px 18px;border-radius:24px;background:color-mix(in srgb,var(--sky2) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .tcount b{font:800 clamp(40px,5.5vw,60px)/1 "Tajawal",sans-serif;color:var(--hacc);font-variant-numeric:tabular-nums}
 .tcount span{display:block;font-weight:700}
-.tstage{font-size:14px;opacity:.85}
+.tstage{font-size:14px;opacity:.85;white-space:nowrap}
 #tree-tap{min-width:150px;font-size:17px;font-weight:800;box-shadow:0 10px 24px -12px rgba(0,0,0,.45)}
 .lamp-count{font-size:13px;opacity:.8}
 .lamp-count .mut{color:inherit}
@@ -132,14 +133,10 @@
     <svg class="scene" viewBox="0 0 2400 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs><linearGradient id="skyg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs>
       <rect width="2400" height="600" fill="url(#skyg)"/>
-      <g class="day"><circle cx="1060" cy="118" r="84" fill="var(--sunc)" opacity=".35"/><circle cx="1060" cy="118" r="52" fill="var(--sunc)"/></g>
-      <g class="night"><circle cx="1060" cy="118" r="44" fill="var(--sunc)"/><circle cx="1080" cy="103" r="40" fill="var(--sky1)"/>
-        <g class="stars" fill="#f3ecd8"><circle cx="120" cy="80" r="2"/><circle cx="380" cy="150" r="1.5"/><circle cx="620" cy="60" r="1.8"/><circle cx="840" cy="130" r="1.4"/><circle cx="990" cy="40" r="1.6"/><circle cx="1180" cy="90" r="2"/><circle cx="1330" cy="170" r="1.5"/><circle cx="1450" cy="60" r="1.8"/><circle cx="1620" cy="130" r="2.2"/><circle cx="1780" cy="50" r="1.5"/><circle cx="1920" cy="150" r="1.8"/><circle cx="2080" cy="80" r="1.6"/><circle cx="2250" cy="140" r="2"/><circle cx="2360" cy="50" r="1.4"/><circle cx="1120" cy="210" r="1.4"/><circle cx="1540" cy="230" r="1.5"/><circle cx="700" cy="230" r="1.4"/><circle cx="260" cy="220" r="1.5"/></g></g>
+      <g class="night"><g class="stars" fill="#f3ecd8"><circle cx="120" cy="80" r="2"/><circle cx="380" cy="150" r="1.5"/><circle cx="620" cy="60" r="1.8"/><circle cx="840" cy="130" r="1.4"/><circle cx="990" cy="40" r="1.6"/><circle cx="1180" cy="90" r="2"/><circle cx="1330" cy="170" r="1.5"/><circle cx="1450" cy="60" r="1.8"/><circle cx="1620" cy="130" r="2.2"/><circle cx="1780" cy="50" r="1.5"/><circle cx="1920" cy="150" r="1.8"/><circle cx="2080" cy="80" r="1.6"/><circle cx="2250" cy="140" r="2"/><circle cx="2360" cy="50" r="1.4"/><circle cx="1120" cy="210" r="1.4"/><circle cx="1540" cy="230" r="1.5"/><circle cx="700" cy="230" r="1.4"/><circle cx="260" cy="220" r="1.5"/></g></g>
       <g class="cloud" fill="var(--cloud)" opacity=".85"><ellipse cx="0" cy="150" rx="70" ry="20"/><ellipse cx="40" cy="136" rx="44" ry="22"/><ellipse cx="-36" cy="140" rx="34" ry="16"/></g>
       <g class="cloud c2" fill="var(--cloud)" opacity=".7"><ellipse cx="0" cy="235" rx="90" ry="22"/><ellipse cx="46" cy="219" rx="50" ry="24"/></g>
-      <path d="M0 400L180 300L360 360L560 240L760 340L960 260L1160 350L1360 245L1560 335L1760 230L1960 340L2160 265L2400 360V600H0Z" fill="var(--m1)"/>
-      <path d="M0 470L220 385L420 440L640 352L860 432L1080 345L1300 440L1520 372L1740 450L1960 382L2180 440L2400 410V600H0Z" fill="var(--m2)"/>
-      <path d="M0 540Q300 500 600 520T1200 512T1800 522T2400 530V600H0Z" fill="var(--m3)"/>
+      <g class="cloud c3" fill="var(--cloud)" opacity=".6"><ellipse cx="0" cy="360" rx="80" ry="18"/><ellipse cx="38" cy="346" rx="44" ry="20"/></g>
     </svg>
     <div class="wrap">
       <div class="who">
