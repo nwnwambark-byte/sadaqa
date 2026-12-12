@@ -75,7 +75,7 @@ const merge = d => {
   if (d.foundation) s.foundation = Object.assign(s.foundation || {}, d.foundation);
   if (d.sections) s.sections = Object.assign(s.sections || {}, d.sections);
   if (Array.isArray(d.duas)) s.duas = d.duas;
-  if (d.azkar) ['morning', 'evening'].forEach(k => { if (Array.isArray(d.azkar[k])) s.azkar[k] = d.azkar[k]; });
+  if (d.azkar) ['morning', 'evening', 'sleep'].forEach(k => { if (Array.isArray(d.azkar[k])) s.azkar[k] = d.azkar[k]; });
   if (Array.isArray(d.wird)) s.wird = d.wird;
   if (Array.isArray(d.lines)) s.lines = d.lines;
   return s;
@@ -119,16 +119,18 @@ const LISTS = {
   duas: { title: 'أدعية للمتوفى', get: () => state.duas, set: v => { state.duas = v; }, fields: ['t', 'c', 'src', 'q'], one: 'دعاء' },
   morning: { title: 'أذكار الصباح', get: () => state.azkar.morning, set: v => { state.azkar.morning = v; }, fields: ['h', 't', 'n'], one: 'ذكر' },
   evening: { title: 'أذكار المساء', get: () => state.azkar.evening, set: v => { state.azkar.evening = v; }, fields: ['h', 't', 'n'], one: 'ذكر' },
+  sleep: { title: 'أذكار النوم', get: () => state.azkar.sleep || (state.azkar.sleep = []), set: v => { state.azkar.sleep = v; }, fields: ['h', 't', 'n'], one: 'ذكر' },
   wird: { title: 'ورد اليوم', get: () => state.wird, set: v => { state.wird = v; }, fields: ['t', 'src', 'q'], one: 'ورد' },
   lines: { title: 'السطور تحت الاسم', get: () => state.lines, set: v => { state.lines = v; }, fields: ['t', 's', 'q'], one: 'سطر' }
 };
-const TABS = [['info', 'المعلومات'], ['sections', 'إظهار الأقسام'], ['duas', 'الأدعية'], ['morning', 'أذكار الصباح'], ['evening', 'أذكار المساء'], ['wird', 'ورد اليوم'], ['lines', 'السطور']];
+const TABS = [['info', 'المعلومات'], ['sections', 'إظهار الأقسام'], ['duas', 'الأدعية'], ['morning', 'أذكار الصباح'], ['evening', 'أذكار المساء'], ['sleep', 'أذكار النوم'], ['wird', 'ورد اليوم'], ['lines', 'السطور']];
 const SECS = [
   ['rot', 'السطور اللي تتبدل تحت الاسم', 'آيات وأدعية قصيرة تتبدل كل 7 ثواني'],
   ['tree', 'شجرة الاستغفار', 'الشجرة وزر «استغفر الله» في الأعلى'],
   ['wird', 'ورد اليوم', 'بطاقة الدعاء اليومي في الرئيسية'],
   ['hadith', 'الحديث', 'بطاقة حديث «إذا مات الإنسان…»'],
   ['foundation', 'مؤسسة باري الإنسانية', 'البطاقة في الرئيسية والرابط في الأسفل'],
+  ['prayer', 'مواعيد الصلاة', 'مواعيد الصلاة حسب مكان الزائر وزر «ذكّرني»'],
   ['friday', 'شريط يوم الجمعة', 'سورة الكهف والصلاة على النبي ﷺ يوم الجمعة'],
   ['audio', 'صوت القرآن', 'أزرار الاستماع بصوت القارئ']
 ];

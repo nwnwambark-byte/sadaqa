@@ -24,7 +24,7 @@
 <link rel="icon" href="icon-192.png">
 <script>{let s=null;try{s=localStorage.getItem('sadaqa:sky')}catch(e){}const h=new Date().getHours();document.documentElement.dataset.sky=(s==='day'||s==='night')?s:((h>=4&&h<15)?'day':'night')}</script>
 <style>
-body.off-wird .wird,body.off-hadith .hadith,body.off-foundation #found,body.off-foundation #found-foot,body.off-tree .treebox,body.off-audio .listen,body.off-audio #qr-mode,body.off-rot #rot,body.off-rot .gline{display:none!important}
+body.off-wird .wird,body.off-hadith .hadith,body.off-foundation #found,body.off-foundation #found-foot,body.off-tree .treebox,body.off-audio .listen,body.off-audio #qr-mode,body.off-rot #rot,body.off-rot .gline,body.off-prayer #prayer{display:none!important}
 body.off-wird.off-hadith .today{display:none}
 body.off-wird .today,body.off-hadith .today{grid-template-columns:minmax(0,1fr)}
 </style>
@@ -117,6 +117,50 @@ body.off-wird .today,body.off-hadith .today{grid-template-columns:minmax(0,1fr)}
 .fri-btns{display:flex;gap:8px;flex-wrap:wrap}
 .fri .btn{background:#26323b;color:#fff}
 .fri .btn+.btn{background:rgba(38,50,59,.12);color:var(--on-sun)}
+.pray{background:var(--sf);border-radius:32px;padding:clamp(20px,3vw,30px);margin-top:20px}
+.pr-head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.pr-ttl b{display:block;font-size:22px;font-weight:800}
+.pr-ttl span{color:var(--mut);font-weight:600}
+.pr-ttl span em{font-style:normal;font-weight:800;color:var(--ink)}
+.pr-tools{display:flex;gap:8px;flex-wrap:wrap}
+.pr-loc{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--sf2);color:var(--ink);font:600 15px/1 inherit;font-family:inherit;padding:0 16px;min-height:46px;border-radius:999px;cursor:pointer}
+.pr-loc svg,.pr-rem svg,#pr-gps svg{width:18px;height:18px;flex:none}
+.pr-rem{min-height:46px;padding:6px 18px;background:var(--ink);color:var(--bg)}
+.pr-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:16px}
+.pr-grid div{background:var(--bg);border-radius:20px;padding:12px 6px;text-align:center;display:grid;gap:2px}
+.pr-grid span{font-size:14px;color:var(--mut);font-weight:600}
+.pr-grid b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr-grid b small{font-size:12px;font-weight:600;color:var(--mut);margin-inline-start:3px}
+.pr-grid .now{background:var(--sun);color:var(--on-sun)}
+.pr-grid .now span,.pr-grid .now small{color:var(--on-sun)!important;opacity:.8}
+.pr-grid .sr{opacity:.72}
+.pr-pick{margin-top:14px;display:grid;gap:10px;justify-items:start}
+#pr-gps{min-height:46px;padding:6px 18px}
+.pr-cities{display:flex;flex-wrap:wrap;gap:6px}
+.pr-cities button{border:0;background:var(--bg);color:var(--ink);font:600 14px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.pr-cities button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media (max-width:640px){.pr-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+dialog.rem{border:0;padding:0;border-radius:28px;background:var(--bg);color:var(--ink);width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 40px)}
+dialog.rem::backdrop{background:rgba(20,26,32,.55)}
+.rem-in{padding:22px;display:grid;gap:12px}
+.rem-in p{margin:0}
+.rem-top{display:flex;align-items:center;justify-content:space-between}
+.rem-top h3{margin:0;font-size:21px}
+.rem-x{border:0;background:var(--sf2);color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:16px;cursor:pointer;flex:none}
+.rem-rows{display:grid;gap:8px}
+.rem-row{display:flex;align-items:center;gap:10px;background:var(--sf);border-radius:18px;padding:10px 14px}
+.rem-row label{flex:1;display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer}
+.rem-row label span{display:grid;line-height:1.35}
+.rem-row label small{font-weight:500;color:var(--mut);font-size:12px}
+.rem-row input[type=checkbox],.rem-tog input{width:22px;height:22px;accent-color:var(--blue);flex:none}
+.rem-row input[type=time]{border:0;background:var(--bg);color:var(--ink);font:700 16px/1 inherit;font-family:inherit;padding:8px 10px;border-radius:12px;direction:ltr}
+.rem-add{width:100%}
+.rem-tog{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:14px;cursor:pointer}
+.rem-tog > span{display:grid;gap:2px}
+.alert{position:fixed;inset-inline:14px;top:calc(14px + env(safe-area-inset-top,0px));z-index:60;max-width:520px;margin:0 auto;background:var(--sun);color:var(--on-sun);border-radius:24px;padding:14px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 18px 40px -16px rgba(0,0,0,.5)}
+.alert b{flex:1;font-size:17px}
+.alert .btn{min-height:42px;padding:6px 16px;font-size:14px;background:#26323b;color:#fff}
+.alert .rem-x{background:rgba(38,50,59,.12);color:var(--on-sun)}
 .today{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px;margin-top:20px}
 .wird{background:var(--pink);color:var(--on-sun);border-radius:32px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column}
 .wlabel{font-weight:800;font-size:15px;margin-bottom:6px}
@@ -187,6 +231,21 @@ body.off-wird .today,body.off-hadith .today{grid-template-columns:minmax(0,1fr)}
     <div class="fri" id="friday" hidden>
       <div><b>اليوم الجمعة</b><span>سورة الكهف والإكثار من الصلاة على النبي ﷺ</span></div>
       <div class="fri-btns"><a class="btn" href="#quran" data-surah="18">اقرأ سورة الكهف</a><a class="btn" href="#tasbih" id="fri-salawat">صلِّ على النبي ﷺ</a></div>
+    </div>
+    <div class="pray" id="prayer">
+      <div class="pr-head">
+        <div class="pr-ttl"><b>مواعيد الصلاة</b><span id="pr-next"></span></div>
+        <div class="pr-tools">
+          <button class="pr-loc" type="button" id="pr-loc" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="pr-city">طرابلس</span></button>
+          <button class="btn pr-rem" type="button" id="pr-rem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>ذكّرني</button>
+        </div>
+      </div>
+      <div class="pr-pick" id="pr-pick" hidden>
+        <button class="btn pri" type="button" id="pr-gps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>حدد مكاني تلقائيًا</button>
+        <span class="mut small" id="pr-gps-st"></span>
+        <div class="pr-cities" id="pr-cities"></div>
+      </div>
+      <div class="pr-grid" id="pr-grid"></div>
     </div>
     <div class="today">
       <div class="wird">
@@ -276,6 +335,7 @@ audio{width:100%;max-width:560px;margin:0 auto 16px;display:block}
       <div class="seg" role="group" aria-label="نوع الأذكار" id="az-seg">
         <button type="button" data-set="morning">الصباح</button>
         <button type="button" data-set="evening">المساء</button>
+        <button type="button" data-set="sleep">النوم</button>
       </div>
     </div>
     <div id="az-audio"></div>
@@ -537,8 +597,20 @@ body:has(.player:not([hidden])) .toast{bottom:calc(270px + env(safe-area-inset-b
   </div>
 </footer>
 
+  <dialog class="rem" id="rem-dlg" aria-labelledby="rem-ttl">
+    <form method="dialog" class="rem-in">
+      <div class="rem-top"><h3 id="rem-ttl">ذكّرني بالأذكار</h3><button class="rem-x" value="close" aria-label="إغلاق">✕</button></div>
+      <p class="mut small">اختار التذكيرات ومواعيدها، واضغط «أضف للتقويم». التذكير ينضاف لتقويم تلفونك، ويرن كل يوم حتى والموقع مسكّر.</p>
+      <div class="rem-rows" id="rem-rows"></div>
+      <button class="btn pri rem-add" type="button" id="rem-add">أضف للتقويم</button>
+      <p class="mut small" id="rem-st" role="status"></p>
+      <label class="rem-tog"><span><b>تنبيه داخل الموقع</b><span class="mut small">لما يكون الموقع مفتوح، يطلع تنبيه وصوت عند الأذان ووقت الأذكار.</span></span><input type="checkbox" id="rem-live"></label>
+    </form>
+  </dialog>
+  <div class="alert" id="pr-alert" role="alert" hidden><b id="pr-alert-t"></b><a class="btn" id="pr-alert-go" href="#azkar">افتح الأذكار</a><button type="button" class="rem-x" id="pr-alert-x" aria-label="إغلاق">✕</button></div>
 <script src="config.js"></script>
 <script src="quran-data.js"></script>
+<script src="adhan.min.js"></script>
 <script src="app.js"></script>
 <script type="module" src="firebase-load.js"></script>
 <script>

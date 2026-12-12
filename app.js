@@ -7,7 +7,8 @@ const g = (m, f) => C.gender === 'f' ? f : m;
 const Q = k => (window.QURAN_DUAS || {})[k] || ''; // آيات الأدعية من ملف quran-data.js
 const arNum = n => Number(n).toLocaleString('ar-EG'); // أرقام الآيات
 const hour = new Date().getHours();
-const isDay = hour >= 4 && hour < 15; // من الفجر للعصر تقريبًا (يحدد أذكار الصباح أو المساء)
+const isDay = hour >= 4 && hour < 15;
+const isSleep = hour >= 21 || hour < 2; // وقت أذكار النوم // من الفجر للعصر تقريبًا (يحدد أذكار الصباح أو المساء)
 
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -76,6 +77,21 @@ let AZKAR = {
     ...common,
     { t: 'أعوذ بكلمات الله التامات من شر ما خلق', n: 3 },
     { t: 'سبحان الله وبحمده', n: 100 }
+  ],
+  sleep: [
+    { h: 'آية الكرسي', t: kursi, n: 1 },
+    ...quls.map(z => Object.assign({}, z, { n: 3 })),
+    { h: 'آخر آيتين من سورة البقرة', t: "أعوذ بالله من الشيطان الرجيم. ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيۡهِ مِن رَّبِّهِۦ وَٱلۡمُؤۡمِنُونَۚ كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَـٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ لَا نُفَرِّقُ بَيۡنَ أَحَدٖ مِّن رُّسُلِهِۦۚ وَقَالُواْ سَمِعۡنَا وَأَطَعۡنَاۖ غُفۡرَانَكَ رَبَّنَا وَإِلَيۡكَ ٱلۡمَصِيرُ ۝ لَا يُكَلِّفُ ٱللَّهُ نَفۡسًا إِلَّا وُسۡعَهَاۚ لَهَا مَا كَسَبَتۡ وَعَلَيۡهَا مَا ٱكۡتَسَبَتۡۗ رَبَّنَا لَا تُؤَاخِذۡنَآ إِن نَّسِينَآ أَوۡ أَخۡطَأۡنَاۚ رَبَّنَا وَلَا تَحۡمِلۡ عَلَيۡنَآ إِصۡرٗا كَمَا حَمَلۡتَهُۥ عَلَى ٱلَّذِينَ مِن قَبۡلِنَاۚ رَبَّنَا وَلَا تُحَمِّلۡنَا مَا لَا طَاقَةَ لَنَا بِهِۦۖ وَٱعۡفُ عَنَّا وَٱغۡفِرۡ لَنَا وَٱرۡحَمۡنَآۚ أَنتَ مَوۡلَىٰنَا فَٱنصُرۡنَا عَلَى ٱلۡقَوۡمِ ٱلۡكَٰفِرِينَ", n: 1 },
+    { h: 'سورة الملك', t: "تَبَٰرَكَ ٱلَّذِي بِيَدِهِ ٱلۡمُلۡكُ وَهُوَ عَلَىٰ كُلِّ شَيۡءٖ قَدِيرٌ … يُستحب قراءتها كاملة كل ليلة قبل النوم، من قسم القرآن.", n: 1 },
+    { t: 'باسمك ربي وضعت جنبي، وبك أرفعه، فإن أمسكت نفسي فارحمها، وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين', n: 1 },
+    { t: 'اللهم إنك خلقت نفسي وأنت توفاها، لك مماتها ومحياها، إن أحييتها فاحفظها، وإن أمتها فاغفر لها، اللهم إني أسألك العافية', n: 1 },
+    { t: 'اللهم قني عذابك يوم تبعث عبادك', n: 3 },
+    { t: 'باسمك اللهم أموت وأحيا', n: 1 },
+    { t: 'اللهم أسلمت نفسي إليك، وفوضت أمري إليك، ووجهت وجهي إليك، وألجأت ظهري إليك، رغبة ورهبة إليك، لا ملجأ ولا منجا منك إلا إليك، آمنت بكتابك الذي أنزلت، وبنبيك الذي أرسلت', n: 1 },
+    { t: 'الحمد لله الذي أطعمنا وسقانا، وكفانا وآوانا، فكم ممن لا كافي له ولا مؤوي', n: 1 },
+    { t: 'سبحان الله', n: 33 },
+    { t: 'الحمد لله', n: 33 },
+    { t: 'الله أكبر', n: 34 }
   ]
 };
 /* أدعية للمتوفى، مقسّمة: maghfira المغفرة والرحمة، qabr القبر، qiyama يوم القيامة، janna الجنة، quran من القرآن */
@@ -354,9 +370,9 @@ const initMemorial = () => {
   show();
 
   /* --- الأذكار --- */
-  let set = isDay ? 'morning' : 'evening';
+  let set = isSleep ? 'sleep' : isDay ? 'morning' : 'evening';
   let dcat = 'all';
-  $('#quick-azkar').textContent = isDay ? 'أذكار الصباح' : 'أذكار المساء';
+  $('#quick-azkar').textContent = isSleep ? 'أذكار النوم' : isDay ? 'أذكار الصباح' : 'أذكار المساء';
   const azKey = s => key('az:' + s + ':' + today);
   const renderAz = () => {
     $$('.seg [data-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === set));
@@ -385,6 +401,183 @@ const initMemorial = () => {
   });
   $('#az-reset').addEventListener('click', () => { store.set(azKey(set), AZKAR[set].map(z => z.n)); renderAz(); });
   renderAz();
+
+  /* --- مواعيد الصلاة: تنحسب في جهاز الزائر حسب مكانه (طريقة الهيئة المصرية العامة للمساحة) --- */
+  const PR = [['fajr', 'الفجر'], ['sunrise', 'الشروق'], ['dhuhr', 'الظهر'], ['asr', 'العصر'], ['maghrib', 'المغرب'], ['isha', 'العشاء']];
+  const CITIES = [['طرابلس', 32.8872, 13.1913], ['بنغازي', 32.1167, 20.0667], ['مصراتة', 32.3754, 15.0925], ['الزاوية', 32.7522, 12.7278], ['البيضاء', 32.7627, 21.7551], ['طبرق', 32.0836, 23.9764], ['درنة', 32.767, 22.6367], ['زليتن', 32.4674, 14.5687], ['الخمس', 32.6486, 14.2619], ['غريان', 32.1722, 13.0203], ['سرت', 31.2089, 16.5887], ['أجدابيا', 30.7554, 20.2263], ['سبها', 27.0377, 14.4283], ['غدامس', 30.1337, 9.5007], ['أوباري', 26.5903, 12.7751], ['الكفرة', 24.1997, 23.2905]];
+  const A = window.adhan;
+  const LOCK = 'sadaqa:loc';
+  let loc = store.get(LOCK, null);
+  const hasPr = !!(A && $('#prayer'));
+  const prParams = () => { const p = A.CalculationMethod.Egyptian(); p.madhab = A.Madhab.Shafi; return p; };
+  const prTimes = d => { const L = loc || { lat: CITIES[0][1], lng: CITIES[0][2] }; return new A.PrayerTimes(new A.Coordinates(L.lat, L.lng), d, prParams()); };
+  const two = n => String(n).padStart(2, '0');
+  const hm = d => { const h = d.getHours(); return [(h % 12) || 12, two(d.getMinutes()), h < 12 ? 'ص' : 'م']; };
+  const plural = (n, one, dual, few, many) => n === 1 ? one : n === 2 ? dual : (n <= 10 ? n + ' ' + few : n + ' ' + many);
+  const dur = ms => {
+    let m = Math.max(1, Math.ceil(ms / 60000)); const h = Math.floor(m / 60); m %= 60;
+    const p = [];
+    if (h) p.push(plural(h, 'ساعة', 'ساعتين', 'ساعات', 'ساعة'));
+    if (m) p.push(plural(m, 'دقيقة', 'دقيقتين', 'دقائق', 'دقيقة'));
+    return p.join(' و');
+  };
+  const nextPrayer = () => {
+    const now = new Date(), t = prTimes(now);
+    for (const [k, n] of PR) if (k !== 'sunrise' && t[k] > now) return { k, n, at: t[k] };
+    const tm = new Date(now); tm.setDate(tm.getDate() + 1);
+    return { k: 'fajr', n: 'الفجر', at: prTimes(tm).fajr };
+  };
+  const renderPr = () => {
+    if (!hasPr) return;
+    const t = prTimes(new Date()), nx = nextPrayer();
+    $('#pr-city').textContent = loc ? loc.name : 'طرابلس';
+    $('#pr-grid').innerHTML = PR.map(([k, n]) => { const [h, m, s] = hm(t[k]); return '<div class="' + (k === 'sunrise' ? 'sr' : '') + (nx.k === k && nx.at.toDateString() === new Date().toDateString() ? ' now' : '') + '"><span>' + n + '</span><b>' + h + ':' + m + '<small>' + s + '</small></b></div>'; }).join('');
+    $('#pr-next').innerHTML = esc(nx.n) + ' بعد <em>' + esc(dur(nx.at - new Date())) + '</em>';
+  };
+  const renderCities = () => { $('#pr-cities').innerHTML = CITIES.map(([n]) => '<button type="button" data-city="' + esc(n) + '" aria-pressed="' + (!!loc && loc.name === n) + '">' + esc(n) + '</button>').join(''); };
+  if (hasPr) {
+    renderPr(); renderCities();
+    setInterval(renderPr, 30000);
+    $('#pr-loc').addEventListener('click', () => { const p = $('#pr-pick'); p.hidden = !p.hidden; $('#pr-loc').setAttribute('aria-expanded', String(!p.hidden)); });
+    $('#pr-cities').addEventListener('click', e => {
+      const b = e.target.closest('[data-city]'); if (!b) return;
+      const c = CITIES.find(x => x[0] === b.dataset.city);
+      loc = { name: c[0], lat: c[1], lng: c[2] }; store.set(LOCK, loc);
+      $('#pr-pick').hidden = true; $('#pr-loc').setAttribute('aria-expanded', 'false'); $('#pr-gps-st').textContent = '';
+      renderCities(); renderPr(); fillRem();
+    });
+    $('#pr-gps').addEventListener('click', () => {
+      const st = $('#pr-gps-st');
+      if (!navigator.geolocation) { st.textContent = 'جهازك ما يدعمش تحديد المكان، اختار مدينتك من القائمة.'; return; }
+      st.textContent = 'جاري تحديد مكانك…';
+      navigator.geolocation.getCurrentPosition(p => {
+        loc = { name: 'مكانك الحالي', lat: +p.coords.latitude.toFixed(4), lng: +p.coords.longitude.toFixed(4) }; store.set(LOCK, loc);
+        st.textContent = ''; $('#pr-pick').hidden = true; $('#pr-loc').setAttribute('aria-expanded', 'false');
+        renderCities(); renderPr(); fillRem();
+      }, () => { st.textContent = 'ما قدرناش نحددو مكانك. تأكد إنك سمحت للموقع، أو اختار مدينتك من القائمة.'; }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 3600000 });
+    });
+  }
+
+  /* --- التذكيرات: ملف تقويم (يرن والموقع مسكّر) + تنبيه داخل الموقع --- */
+  const REMK = 'sadaqa:rem';
+  const roundTo5 = d => { const x = new Date(d); x.setSeconds(0, 0); x.setMinutes(Math.ceil(x.getMinutes() / 5) * 5); return two(x.getHours()) + ':' + two(x.getMinutes()); };
+  const remDefaults = () => {
+    const t = hasPr ? prTimes(new Date()) : null;
+    const plus = (d, m) => new Date(d.getTime() + m * 60000);
+    return [
+      { id: 'morning', n: 'أذكار الصباح', s: 'كل يوم', at: t ? roundTo5(plus(t.fajr, 30)) : '07:00', on: true, go: 'azkar', set: 'morning' },
+      { id: 'evening', n: 'أذكار المساء', s: 'كل يوم', at: t ? roundTo5(plus(t.asr, 30)) : '17:00', on: true, go: 'azkar', set: 'evening' },
+      { id: 'sleep', n: 'أذكار النوم', s: 'كل يوم', at: '22:00', on: true, go: 'azkar', set: 'sleep' },
+      { id: 'friday', n: 'سورة الكهف والصلاة على النبي', s: 'كل جمعة', at: '10:00', on: true, go: 'quran', fri: true }
+    ];
+  };
+  let rem = (() => { const d = remDefaults(), s = store.get(REMK, null); if (s && Array.isArray(s.items)) d.forEach(x => { const o = s.items.find(y => y.id === x.id); if (o) { x.at = o.at || x.at; x.on = o.on !== false; } }); return { items: d, live: !!(s && s.live), custom: !!(s && s.custom) }; })();
+  const saveRem = () => store.set(REMK, { items: rem.items.map(x => ({ id: x.id, at: x.at, on: x.on })), live: rem.live, custom: rem.custom });
+  function fillRem() {
+    if (!rem.custom) { const d = remDefaults(); rem.items.forEach(x => { const o = d.find(y => y.id === x.id); if (o) x.at = o.at; }); }
+    const rows = $('#rem-rows'); if (!rows) return;
+    rows.innerHTML = rem.items.map(x => '<div class="rem-row"><label><input type="checkbox" data-on="' + x.id + '"' + (x.on ? ' checked' : '') + '><span>' + esc(x.n) + '<small>' + esc(x.s) + '</small></span></label><input type="time" data-at="' + x.id + '" value="' + x.at + '" aria-label="وقت ' + esc(x.n) + '"></div>').join('');
+    $('#rem-live').checked = rem.live;
+  }
+  const dlg = $('#rem-dlg');
+  if (dlg) {
+    fillRem();
+    $('#pr-rem').addEventListener('click', () => { fillRem(); $('#rem-st').textContent = ''; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); });
+    dlg.addEventListener('change', e => {
+      const t = e.target;
+      if (t.dataset.on) { rem.items.find(x => x.id === t.dataset.on).on = t.checked; }
+      if (t.dataset.at && t.value) { rem.items.find(x => x.id === t.dataset.at).at = t.value; rem.custom = true; }
+      if (t.id === 'rem-live') {
+        rem.live = t.checked;
+        if (t.checked && 'Notification' in window && Notification.permission === 'default') { try { Notification.requestPermission(); } catch (er) {} }
+        if (t.checked) chime();
+      }
+      saveRem();
+    });
+    // ملف التقويم (ics): تذكير يومي يرن في التلفون حتى والموقع مسكّر
+    const icsText = s => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+    const fold = line => {
+      const enc = new TextEncoder(); const out = []; let cur = '', n = 0;
+      for (const ch of line) { const b = enc.encode(ch).length; if (n + b > 73) { out.push(cur); cur = ' '; n = 1; } cur += ch; n += b; }
+      out.push(cur); return out.join('\r\n');
+    };
+    const stamp = d => d.getUTCFullYear() + two(d.getUTCMonth() + 1) + two(d.getUTCDate()) + 'T' + two(d.getUTCHours()) + two(d.getUTCMinutes()) + '00Z';
+    const local = d => d.getFullYear() + two(d.getMonth() + 1) + two(d.getDate()) + 'T' + two(d.getHours()) + two(d.getMinutes()) + '00';
+    const buildIcs = items => {
+      const url = (C.siteUrl || location.href.split('#')[0]);
+      const who = C.name ? 'صدقة جارية على روح ' + C.name : 'صدقة جارية';
+      const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//sadaqa//reminders//AR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+      const now = new Date();
+      items.forEach(x => {
+        const [h, m] = x.at.split(':').map(Number);
+        const d = new Date(); d.setHours(h, m, 0, 0);
+        if (x.fri) { while (d.getDay() !== 5 || d < now) d.setDate(d.getDate() + 1); } else if (d < now) d.setDate(d.getDate() + 1);
+        const link = url + '#' + x.go;
+        L.push('BEGIN:VEVENT', 'UID:sadaqa-' + (C.slug || 'page') + '-' + x.id + '@nwnwambark-byte.github.io', 'DTSTAMP:' + stamp(now),
+          'DTSTART:' + local(d), 'DURATION:PT10M', 'RRULE:' + (x.fri ? 'FREQ=WEEKLY;BYDAY=FR' : 'FREQ=DAILY'),
+          'SUMMARY:' + icsText(x.n), 'DESCRIPTION:' + icsText(who + '\n' + link), 'URL:' + link,
+          'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(x.n), 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT');
+      });
+      L.push('END:VCALENDAR');
+      return L.map(fold).join('\r\n') + '\r\n';
+    };
+    window.__sadaqaIcs = () => buildIcs(rem.items.filter(x => x.on));
+    $('#rem-add').addEventListener('click', () => {
+      const items = rem.items.filter(x => x.on);
+      if (!items.length) { $('#rem-st').textContent = 'اختار تذكير واحد على الأقل.'; return; }
+      const blob = new Blob([buildIcs(items)], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'تذكير-الأذكار.ics';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      $('#rem-st').textContent = 'تمام. لو التلفون سألك، اختار «إضافة الكل» أو «Add All». ولو نزل كملف، افتحه من التنزيلات.';
+    });
+  }
+  // صوت خفيف للتنبيه
+  let actx = null;
+  function chime() {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      [[660, 0], [880, .35]].forEach(([f, t0]) => {
+        const o = actx.createOscillator(), g = actx.createGain(); o.type = 'sine'; o.frequency.value = f;
+        const t = actx.currentTime + t0; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.18, t + .04); g.gain.exponentialRampToValueAtTime(.001, t + 1.1);
+        o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 1.2);
+      });
+    } catch (e) {}
+  }
+  const alertBox = $('#pr-alert');
+  const showAlert = (txt, href, label) => {
+    if (!alertBox) return;
+    $('#pr-alert-t').textContent = txt;
+    const go = $('#pr-alert-go'); go.hidden = !href; if (href) { go.href = href; go.textContent = label; }
+    alertBox.hidden = false; chime(); buzz([120, 80, 120]);
+    try { if ('Notification' in window && Notification.permission === 'granted' && document.hidden) new Notification(txt, { icon: 'icon-192.png', lang: 'ar', dir: 'rtl' }); } catch (e) {}
+    clearTimeout(showAlert.t); showAlert.t = setTimeout(() => { alertBox.hidden = true; }, 60000);
+  };
+  if (alertBox) {
+    $('#pr-alert-x').addEventListener('click', () => { alertBox.hidden = true; });
+    $('#pr-alert-go').addEventListener('click', () => { alertBox.hidden = true; });
+  }
+  window.__sadaqaAlert = showAlert;
+  const firedK = 'sadaqa:fired';
+  const tick = () => {
+    if (!rem.live) return;
+    const now = new Date(), day = now.toDateString();
+    let fired = store.get(firedK, {}); if (fired.d !== day) fired = { d: day, k: [] };
+    const due = [];
+    if (hasPr && SECTIONS.prayer !== false) { const t = prTimes(now); PR.forEach(([k, n]) => { if (k !== 'sunrise') due.push(['p:' + k, t[k], 'حان الآن وقت صلاة ' + n, null]); }); }
+    rem.items.filter(x => x.on && (!x.fri || now.getDay() === 5)).forEach(x => { const [h, m] = x.at.split(':').map(Number); const d = new Date(now); d.setHours(h, m, 0, 0); due.push(['r:' + x.id, d, 'وقت ' + x.n, x.go]); });
+    for (const [k, at, txt, go] of due) {
+      const diff = now - at;
+      if (diff >= 0 && diff < 120000 && !fired.k.includes(k)) {
+        fired.k.push(k); store.set(firedK, fired);
+        const x = rem.items.find(y => 'r:' + y.id === k);
+        if (x && x.set) { set = x.set; renderAz(); }
+        showAlert(txt, go ? '#' + go : null, go === 'quran' ? 'افتح القرآن' : 'افتح الأذكار');
+        break;
+      }
+    }
+  };
+  setInterval(tick, 20000); setTimeout(tick, 3000);
 
   /* --- أدعية للمتوفى (صفحة مستقلة) --- */
   const PAGE = 24;
@@ -753,11 +946,12 @@ const clean = arr => (Array.isArray(arr) ? arr : []).filter(x => x && !x.hidden 
 const DEFAULTS = JSON.parse(JSON.stringify({
   name: C.name || '', duaLine: '', photo: C.photo || '',
   foundation: C.foundation || { name: '', line: '', url: '' },
-  sections: { wird: true, hadith: true, foundation: true, friday: true, tree: true, audio: true, rot: true },
+  sections: { wird: true, hadith: true, foundation: true, friday: true, prayer: true, tree: true, audio: true, rot: true },
   duas: DUAS.map(d => ({ c: d.c, t: d.t, src: d.src || '', q: !!d.q, hidden: false })),
   azkar: {
     morning: AZKAR.morning.map(z => ({ h: z.h || '', t: z.t, n: z.n, hidden: false })),
-    evening: AZKAR.evening.map(z => ({ h: z.h || '', t: z.t, n: z.n, hidden: false }))
+    evening: AZKAR.evening.map(z => ({ h: z.h || '', t: z.t, n: z.n, hidden: false })),
+    sleep: AZKAR.sleep.map(z => ({ h: z.h || '', t: z.t, n: z.n, hidden: false }))
   },
   wird: WIRD.map(w => ({ t: w.t, src: w.src || '', q: !!w.q, hidden: false })),
   lines: (window.HERO_LINES || []).map(l => ({ t: l.t, s: l.s || '', q: !!l.q, hidden: false }))
@@ -772,7 +966,7 @@ const applyContent = d => {
   if (typeof d.photo === 'string') C.photo = d.photo;
   if (d.foundation && typeof d.foundation === 'object') C.foundation = Object.assign({}, C.foundation, d.foundation);
   if (Array.isArray(d.duas)) { const x = clean(d.duas); if (x.length) DUAS = x; }
-  if (d.azkar) ['morning', 'evening'].forEach(k => { if (Array.isArray(d.azkar[k])) { const x = clean(d.azkar[k]).map(z => Object.assign({}, z, { n: Math.max(1, +z.n || 1) })); if (x.length) AZKAR[k] = x; } });
+  if (d.azkar) ['morning', 'evening', 'sleep'].forEach(k => { if (Array.isArray(d.azkar[k])) { const x = clean(d.azkar[k]).map(z => Object.assign({}, z, { n: Math.max(1, +z.n || 1) })); if (x.length) AZKAR[k] = x; } });
   if (Array.isArray(d.wird)) { const x = clean(d.wird); if (x.length) WIRD = x; }
   if (Array.isArray(d.lines)) window.HERO_LINES = clean(d.lines);
   if (d.sections && typeof d.sections === 'object') SECTIONS = d.sections;
