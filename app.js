@@ -963,7 +963,7 @@ const applyContent = d => {
   if (!d || typeof d !== 'object') return;
   if (typeof d.name === 'string' && d.name.trim()) C.name = d.name.trim();
   if (typeof d.duaLine === 'string' && d.duaLine.trim()) C.duaLine = d.duaLine.trim();
-  if (typeof d.photo === 'string') C.photo = d.photo;
+  if (typeof d.photo === 'string' && d.photo) C.photo = d.photo; // صورة من لوحة الإدارة، وإلا الصورة اللي في الملفات
   if (d.foundation && typeof d.foundation === 'object') C.foundation = Object.assign({}, C.foundation, d.foundation);
   if (Array.isArray(d.duas)) { const x = clean(d.duas); if (x.length) DUAS = x; }
   if (d.azkar) ['morning', 'evening', 'sleep'].forEach(k => { if (Array.isArray(d.azkar[k])) { const x = clean(d.azkar[k]).map(z => Object.assign({}, z, { n: Math.max(1, +z.n || 1) })); if (x.length) AZKAR[k] = x; } });
